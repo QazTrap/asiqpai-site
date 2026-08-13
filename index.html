@@ -250,6 +250,48 @@
       background:transparent !important;
     }
 
+    /* LIVE BACKGROUND — subtle motion without video or heavy scripts */
+    body{position:relative;isolation:isolate}
+    body:before{
+      z-index:0;
+      background-position:0 0;
+      will-change:background-position;
+      animation:gridDrift 38s linear infinite;
+    }
+    body:after{
+      inset:-24%;z-index:0;opacity:.72;
+      background:
+        radial-gradient(circle at 18% 24%,rgba(230,190,84,.17) 0,rgba(230,190,84,.07) 18%,transparent 39%),
+        radial-gradient(circle at 82% 18%,rgba(255,240,166,.13) 0,rgba(173,122,31,.055) 20%,transparent 42%),
+        radial-gradient(circle at 62% 78%,rgba(121,91,31,.14) 0,rgba(83,70,34,.045) 22%,transparent 44%);
+      filter:blur(34px);transform-origin:50% 50%;will-change:transform,opacity;
+      animation:ambientDrift 26s cubic-bezier(.45,.05,.2,1) infinite alternate,
+                ambientPulse 9s ease-in-out infinite;
+    }
+    nav,main,footer{position:relative;z-index:1}
+
+    @keyframes gridDrift{
+      to{background-position:56px 56px}
+    }
+    @keyframes ambientDrift{
+      0%{transform:translate3d(-2.5%,-1.5%,0) scale(1) rotate(-2deg)}
+      50%{transform:translate3d(2%,2.5%,0) scale(1.08) rotate(1deg)}
+      100%{transform:translate3d(3.5%,-2%,0) scale(1.04) rotate(3deg)}
+    }
+    @keyframes ambientPulse{
+      0%,100%{opacity:.58}
+      50%{opacity:.78}
+    }
+
+    @media(max-width:800px){
+      body:after{inset:-32%;opacity:.58;filter:blur(28px);animation-duration:34s,11s}
+      body:before{animation-duration:52s}
+    }
+    @media(prefers-reduced-motion:reduce){
+      body:before,body:after{animation:none!important}
+      body:after{transform:none!important;opacity:.62}
+    }
+
   </style>
 </head>
 <body data-lang="ru">
