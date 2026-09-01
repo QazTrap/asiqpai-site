@@ -292,6 +292,23 @@
       body:after{transform:none!important;opacity:.62}
     }
 
+
+    /* ASIQPAI CROWNS */
+    .crowns-shell{padding:34px;border:1px solid rgba(230,190,84,.2);border-radius:28px;background:radial-gradient(circle at 20% 0%,rgba(230,190,84,.12),transparent 25rem),linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018));box-shadow:0 24px 70px rgba(0,0,0,.24)}
+    .crowns-top{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:22px}.crowns-top p{max-width:560px;margin:0;color:var(--muted)}
+    .crowns-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.crown-tier{position:relative;overflow:hidden;padding:24px;border-radius:22px;border:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.3)}
+    .crown-tier.gold-tier{border-color:rgba(230,190,84,.28);box-shadow:inset 0 1px rgba(255,239,167,.08)}
+    .crown-art{aspect-ratio:1/1;display:grid;place-items:center;margin:-6px -6px 16px;overflow:hidden;border-radius:18px;background:#020202}.crown-art img{width:100%;height:100%;display:block;object-fit:cover}
+    .tier-line{display:flex;align-items:center;justify-content:space-between;gap:16px}.tier-line h3{margin:0;font-size:24px}.tier-price{font-size:27px;font-weight:900;letter-spacing:-.03em}.gold-tier .tier-price{color:var(--gold2)}
+    .tier-meta{display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:13px;margin-top:7px}
+    .mint-panel{margin-top:16px;padding:22px;border-radius:20px;border:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.3)}
+    .mint-progress-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:10px}.mint-progress-row b{font-size:19px}.mint-progress-row span{color:var(--muted);font-size:13px}
+    .mint-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}.mint-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#bd8723,#fff0a6);border-radius:inherit;transition:width .4s ease}
+    .mint-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}.mint-actions #ton-connect{min-height:42px}.mint-now{min-height:48px;padding:0 22px;border-radius:14px;border:1px solid #e8c45f;background:linear-gradient(135deg,#f7db82,#bd8723);color:#171003;font-weight:900;cursor:pointer}.mint-now:disabled{cursor:not-allowed;opacity:.45;filter:grayscale(.35)}
+    .mint-status{margin-top:14px;color:#aaa79f;font-size:13px}.mint-status.ok{color:var(--green)}.mint-status.warn{color:#e6be54}
+    .crown-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.crown-rule{padding:14px;border-radius:15px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025)}.crown-rule b{display:block;color:var(--gold2);font-size:14px}.crown-rule span{font-size:12px;color:var(--muted)}
+    @media(max-width:800px){.crowns-grid{grid-template-columns:1fr}.crowns-top{display:block}.crowns-top p{margin-top:12px}.crown-rules{grid-template-columns:1fr}.crowns-shell{padding:20px}}
+
   </style>
 </head>
 <body data-lang="ru">
@@ -301,6 +318,7 @@
       <div class="links">
         <a href="#utility"><span class="ru">Возможности</span><span class="en">Utility</span></a>
         <a href="#token"><span class="ru">Токен</span><span class="en">Token</span></a>
+        <a href="#crowns">CROWNS</a>
         <a href="#roadmap"><span class="ru">Планы</span><span class="en">Roadmap</span></a>
         <button class="lang" id="langBtn" type="button">EN</button>
       </div>
@@ -378,6 +396,48 @@
       </div>
     </section>
 
+
+    <section id="crowns">
+      <div class="wrap">
+        <div class="crowns-shell">
+          <div class="crowns-top">
+            <div>
+              <div class="kicker">ASIQPAI CROWNS · GENESIS</div>
+              <h2><span class="ru">500 корон в сети TON</span><span class="en">500 crowns on TON</span></h2>
+            </div>
+            <p class="ru">Первые 100 NFT — золотые по 7 TON. Следующие 400 — серебряные по 5 TON. Номера выдаются последовательно от #001 до #500.</p>
+            <p class="en">The first 100 NFTs are Gold at 7 TON. The next 400 are Silver at 5 TON. Serial numbers are issued sequentially from #001 to #500.</p>
+          </div>
+          <div class="crowns-grid">
+            <article class="crown-tier gold-tier">
+              <div class="crown-art"><img src="crowns/assets/gold-crown.png" alt="ASIQPAI Gold Crown"></div>
+              <div class="tier-line"><h3>Gold Crown</h3><div class="tier-price">7 TON</div></div>
+              <div class="tier-meta"><span>#001–#100</span><span>100 NFT · 20%</span></div>
+            </article>
+            <article class="crown-tier">
+              <div class="crown-art"><img src="crowns/assets/silver-crown.png" alt="ASIQPAI Silver Crown"></div>
+              <div class="tier-line"><h3>Silver Crown</h3><div class="tier-price">5 TON</div></div>
+              <div class="tier-meta"><span>#101–#500</span><span>400 NFT · 80%</span></div>
+            </article>
+          </div>
+          <div class="mint-panel">
+            <div class="mint-progress-row"><b id="mintedLabel">0 / 500 minted</b><span id="nextCrownLabel">Next: Gold Crown #001 · 7 TON</span></div>
+            <div class="mint-bar"><i id="mintProgress"></i></div>
+            <div class="mint-actions">
+              <div id="ton-connect"></div>
+              <button class="mint-now" id="mintCrownBtn" type="button" disabled><span class="ru">MINT CROWN</span><span class="en">MINT CROWN</span></button>
+            </div>
+            <div class="mint-status warn" id="mintStatus"><span class="ru">Подключение кошелька готово. Сам минт включится после деплоя и проверки NFT-контракта.</span><span class="en">Wallet connection is ready. Minting will be enabled after the NFT contract is deployed and verified.</span></div>
+            <div class="crown-rules">
+              <div class="crown-rule"><b>500 MAX</b><span><span class="ru">Жёсткий лимит коллекции</span><span class="en">Hard collection cap</span></span></div>
+              <div class="crown-rule"><b>SEQUENTIAL</b><span><span class="ru">Gold сначала, затем Silver</span><span class="en">Gold first, then Silver</span></span></div>
+              <div class="crown-rule"><b>TON</b><span><span class="ru">Оплата через подключённый кошелёк</span><span class="en">Payment through connected wallet</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="roadmap">
       <div class="wrap">
         <div class="section-head"><div><div class="kicker">Roadmap</div><h2><span class="ru">Развитие экосистемы</span><span class="en">Ecosystem progress</span></h2></div></div>
@@ -443,6 +503,8 @@
     <div class="wrap footer-inner"><b>ASIQPAI</b><span>© 2026 ASIQPAI · Built on TON</span></div>
   </footer>
 
+  <script src="https://unpkg.com/@tonconnect/ui@3.0.0/dist/tonconnect-ui.min.js"></script>
+  <script src="crowns/mint-config.js"></script>
   <script>
     const body=document.body,langBtn=document.getElementById("langBtn");
     langBtn.addEventListener("click",()=>{
@@ -471,6 +533,44 @@
       }),{threshold:.12,rootMargin:"0px 0px -30px 0px"});
       revealTargets.forEach(el=>io.observe(el));
     }else{revealTargets.forEach(el=>el.classList.add("visible"))}
+
+    // ASIQPAI CROWNS — wallet layer. Mint remains locked until collectionAddress is set
+    // after the smart contract has passed Testnet checks and is deployed to Mainnet.
+    (()=>{
+      const cfg=window.ASIQPAI_CROWNS_CONFIG||{};
+      const mintBtn=document.getElementById("mintCrownBtn");
+      const mintStatus=document.getElementById("mintStatus");
+      if(!mintBtn||!window.TON_CONNECT_UI) return;
+      let tc;
+      try{
+        tc=new TON_CONNECT_UI.TonConnectUI({
+          manifestUrl:"https://asiqpai.site/tonconnect-manifest.json",
+          buttonRootId:"ton-connect",
+          uiPreferences:{theme:"DARK"},
+          language:document.body.dataset.lang||"ru"
+        });
+      }catch(e){
+        mintStatus.textContent="TON Connect: "+e.message;
+        return;
+      }
+      const refresh=()=>{
+        const ready=Boolean(tc.wallet && cfg.collectionAddress);
+        mintBtn.disabled=!ready;
+        if(tc.wallet && !cfg.collectionAddress){
+          mintStatus.className="mint-status warn";
+          mintStatus.textContent=document.body.dataset.lang==="ru"?"Кошелёк подключён. Контракт коллекции ещё не задан — отправка TON заблокирована.":"Wallet connected. Collection contract is not set yet — TON transfer is blocked.";
+        }
+      };
+      tc.onStatusChange(refresh); refresh();
+      mintBtn.addEventListener("click",async()=>{
+        if(!tc.wallet){ await tc.openModal(); return; }
+        if(!cfg.collectionAddress){ refresh(); return; }
+        // IMPORTANT: payload depends on the final audited collection contract.
+        // Do not replace this with a plain payment to treasury: that would NOT mint an NFT.
+        mintStatus.className="mint-status warn";
+        mintStatus.textContent=document.body.dataset.lang==="ru"?"Контракт задан, но mint payload должен быть подключён после финального теста контракта.":"Contract is set, but the mint payload must be wired after final contract testing.";
+      });
+    })();
 
   </script>
 </body>
