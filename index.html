@@ -411,27 +411,27 @@
           <div class="crowns-grid">
             <article class="crown-tier gold-tier">
               <div class="crown-art"><img src="crowns/assets/gold-crown.png" alt="ASIQPAI Gold Crown"></div>
-              <div class="tier-line"><h3>Gold Crown</h3><div class="tier-price">7 TON</div></div>
+              <div class="tier-line"><h3>Gold Crown</h3><div class="tier-price">7 GRAM</div></div>
               <div class="tier-meta"><span>#001–#100</span><span>100 NFT · 20%</span></div>
             </article>
             <article class="crown-tier">
               <div class="crown-art"><img src="crowns/assets/silver-crown.png" alt="ASIQPAI Silver Crown"></div>
-              <div class="tier-line"><h3>Silver Crown</h3><div class="tier-price">5 TON</div></div>
+              <div class="tier-line"><h3>Silver Crown</h3><div class="tier-price">5 GRAM</div></div>
               <div class="tier-meta"><span>#101–#500</span><span>400 NFT · 80%</span></div>
             </article>
           </div>
           <div class="mint-panel">
-            <div class="mint-progress-row"><b id="mintedLabel">0 / 500 minted</b><span id="nextCrownLabel">Next: Gold Crown #001 · 7 TON</span></div>
+            <div class="mint-progress-row"><b id="mintedLabel">0 / 500 minted</b><span id="nextCrownLabel">Next: Gold Crown #001 · 7 GRAM</span></div>
             <div class="mint-bar"><i id="mintProgress"></i></div>
             <div class="mint-actions">
               <div id="ton-connect"></div>
               <button class="mint-now" id="mintCrownBtn" type="button" disabled><span class="ru">MINT CROWN</span><span class="en">MINT CROWN</span></button>
             </div>
-            <div class="mint-status warn" id="mintStatus"><span class="ru">Подключение кошелька готово. Сам минт включится после деплоя и проверки NFT-контракта.</span><span class="en">Wallet connection is ready. Minting will be enabled after the NFT contract is deployed and verified.</span></div>
+            <div class="mint-status warn" id="mintStatus"><span class="ru">Загрузка данных коллекции…</span><span class="en">Loading collection data…</span></div>
             <div class="crown-rules">
               <div class="crown-rule"><b>500 MAX</b><span><span class="ru">Жёсткий лимит коллекции</span><span class="en">Hard collection cap</span></span></div>
               <div class="crown-rule"><b>SEQUENTIAL</b><span><span class="ru">Gold сначала, затем Silver</span><span class="en">Gold first, then Silver</span></span></div>
-              <div class="crown-rule"><b>TON</b><span><span class="ru">Оплата через подключённый кошелёк</span><span class="en">Payment through connected wallet</span></span></div>
+              <div class="crown-rule"><b>GRAM</b><span><span class="ru">Оплата через подключённый кошелёк</span><span class="en">Payment through connected wallet</span></span></div>
             </div>
           </div>
         </div>
@@ -534,14 +534,34 @@
       revealTargets.forEach(el=>io.observe(el));
     }else{revealTargets.forEach(el=>el.classList.add("visible"))}
 
-    // ASIQPAI CROWNS — wallet layer. Mint remains locked until collectionAddress is set
-    // after the smart contract has passed Testnet checks and is deployed to Mainnet.
+    // ASIQPAI CROWNS — live Mainnet sale and TON Connect mint.
     (()=>{
       const cfg=window.ASIQPAI_CROWNS_CONFIG||{};
       const mintBtn=document.getElementById("mintCrownBtn");
       const mintStatus=document.getElementById("mintStatus");
+      const mintedLabel=document.getElementById("mintedLabel");
+      const nextCrownLabel=document.getElementById("nextCrownLabel");
+      const mintProgress=document.getElementById("mintProgress");
       if(!mintBtn||!window.TON_CONNECT_UI) return;
+      let sale=null;
+      let sending=false;
       let tc;
+      const isRu=()=>document.body.dataset.lang==="ru";
+      const setStatus=(kind,ru,en)=>{
+        mintStatus.className="mint-status "+kind;
+        mintStatus.textContent=isRu()?ru:en;
+      };
+      const formatGram=nano=>{
+        const value=BigInt(nano);
+        const whole=value/1000000000n;
+        const fraction=(value%1000000000n).toString().padStart(9,"0").replace(/0+$/g,"");
+        return fraction?`${whole}.${fraction}`:whole.toString();
+      };
+      const stackNumber=value=>{
+        const raw=Array.isArray(value)?value[1]:value?.value;
+        if(typeof raw!=="string") throw new Error("Unexpected getter response");
+        return BigInt(raw);
+      };
       try{
         tc=new TON_CONNECT_UI.TonConnectUI({
           manifestUrl:"https://asiqpai.site/tonconnect-manifest.json",
@@ -554,21 +574,89 @@
         return;
       }
       const refresh=()=>{
-        const ready=Boolean(tc.wallet && cfg.collectionAddress);
+        const walletConnected=Boolean(tc.wallet);
+        const correctNetwork=!walletConnected||tc.wallet.account.chain===cfg.network;
+        const available=Boolean(sale&&!sale.paused&&sale.nextItemIndex<sale.maxSupply&&sale.currentPrice>0n);
+        const ready=walletConnected&&correctNetwork&&Boolean(cfg.collectionAddress&&cfg.mintPayload)&&available&&!sending;
         mintBtn.disabled=!ready;
-        if(tc.wallet && !cfg.collectionAddress){
-          mintStatus.className="mint-status warn";
-          mintStatus.textContent=document.body.dataset.lang==="ru"?"Кошелёк подключён. Контракт коллекции ещё не задан — отправка TON заблокирована.":"Wallet connected. Collection contract is not set yet — TON transfer is blocked.";
+        if(walletConnected&&!correctNetwork){
+          setStatus("warn","Переключите кошелёк на основную сеть Mainnet.","Switch your wallet to Mainnet.");
+        }else if(sale?.paused){
+          setStatus("warn","Минт временно приостановлен.","Minting is temporarily paused.");
+        }else if(sale&&sale.nextItemIndex>=sale.maxSupply){
+          setStatus("ok","Коллекция полностью выпущена.","The collection is sold out.");
+        }else if(walletConnected&&available&&!sending){
+          const price=formatGram(sale.currentPrice);
+          setStatus("ok",`Кошелёк подключён. Цена минта: ${price} GRAM.`,`Wallet connected. Mint price: ${price} GRAM.`);
+        }else if(!walletConnected&&available&&!sending){
+          setStatus("warn","Подключите кошелёк для минта.","Connect your wallet to mint.");
         }
       };
-      tc.onStatusChange(refresh); refresh();
+      const loadSale=async()=>{
+        try{
+          const response=await fetch(cfg.getterUrl,{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({address:cfg.collectionAddress,method:"get_sale_data",stack:[]})
+          });
+          const data=await response.json();
+          if(!response.ok||!data.ok||data.result?.exit_code!==0) throw new Error(data.error||"Getter failed");
+          const stack=data.result.stack;
+          sale={
+            nextItemIndex:stackNumber(stack[0]),
+            maxSupply:stackNumber(stack[1]),
+            currentPrice:stackNumber(stack[2]),
+            paused:stackNumber(stack[3])!==0n
+          };
+          const minted=Number(sale.nextItemIndex);
+          const supply=Number(sale.maxSupply);
+          mintedLabel.textContent=`${minted} / ${supply} minted`;
+          mintProgress.style.width=`${supply?Math.min(100,minted/supply*100):0}%`;
+          if(minted>=supply){
+            nextCrownLabel.textContent=isRu()?"Коллекция распродана":"Sold out";
+          }else{
+            const serial=String(minted+1).padStart(3,"0");
+            const tier=minted<100?"Gold":"Silver";
+            nextCrownLabel.textContent=`Next: ${tier} Crown #${serial} · ${formatGram(sale.currentPrice)} GRAM`;
+          }
+          refresh();
+        }catch(e){
+          sale=null;
+          mintBtn.disabled=true;
+          setStatus("warn","Не удалось получить данные продажи. Обновите страницу позже.","Could not load sale data. Please refresh the page later.");
+          console.error("CROWNS getter:",e);
+        }
+      };
+      tc.onStatusChange(refresh);
+      refresh();
+      loadSale();
       mintBtn.addEventListener("click",async()=>{
         if(!tc.wallet){ await tc.openModal(); return; }
-        if(!cfg.collectionAddress){ refresh(); return; }
-        // IMPORTANT: payload depends on the final audited collection contract.
-        // Do not replace this with a plain payment to treasury: that would NOT mint an NFT.
-        mintStatus.className="mint-status warn";
-        mintStatus.textContent=document.body.dataset.lang==="ru"?"Контракт задан, но mint payload должен быть подключён после финального теста контракта.":"Contract is set, but the mint payload must be wired after final contract testing.";
+        await loadSale();
+        if(!sale||sale.paused||sale.nextItemIndex>=sale.maxSupply||tc.wallet.account.chain!==cfg.network){refresh();return;}
+        sending=true;
+        refresh();
+        setStatus("warn",`Подтвердите в кошельке оплату ${formatGram(sale.currentPrice)} GRAM.`,`Confirm the ${formatGram(sale.currentPrice)} GRAM payment in your wallet.`);
+        try{
+          await tc.sendTransaction({
+            validUntil:Math.floor(Date.now()/1000)+300,
+            network:cfg.network,
+            messages:[{
+              address:cfg.collectionAddress,
+              amount:sale.currentPrice.toString(),
+              payload:cfg.mintPayload
+            }]
+          });
+          setStatus("ok","Транзакция отправлена. NFT появится после подтверждения сети.","Transaction sent. The NFT will appear after network confirmation.");
+          setTimeout(loadSale,12000);
+          setTimeout(loadSale,30000);
+        }catch(e){
+          setStatus("warn","Транзакция отменена или не отправлена.","Transaction was cancelled or not sent.");
+          console.error("CROWNS mint:",e);
+        }finally{
+          sending=false;
+          setTimeout(refresh,2500);
+        }
       });
     })();
 
