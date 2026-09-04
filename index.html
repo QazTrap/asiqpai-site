@@ -72,7 +72,8 @@
     }
     .btn:hover{transform:translateY(-2px);border-color:rgba(230,190,84,.55);background:var(--panel2)}
     .btn.primary{color:#171003;background:linear-gradient(135deg,#f7db82,#bd8723);border-color:#e8c45f}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:64px auto 0;max-width:900px}
+    .btn.disabled{cursor:not-allowed;color:#918b7e;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);transform:none}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:64px auto 0;max-width:900px}
     .stat{padding:18px;border:1px solid rgba(255,255,255,.08);border-radius:17px;background:rgba(255,255,255,.035)}
     .stat b{display:block;font-size:20px;color:var(--gold2)}
     .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
@@ -332,14 +333,13 @@
       <p class="lead ru">Utility-токен музыкальной экосистемы ASIQPAI: музыка, награды авторов и Web3-возможности внутри Telegram.</p>
       <p class="lead en">The utility token powering the ASIQPAI music ecosystem: creator rewards, digital content and Web3 utility inside Telegram.</p>
       <div class="actions">
-        <a class="btn primary" href="https://app.ston.fi/swap?ft=GRAM&amp;tt=EQDtaiYQRMlcGHXVkcK873McLzx-JQUZtyR8W1O6e2XISp52" target="_blank" rel="noopener"><span class="ru">Купить ASIQ на STON.fi</span><span class="en">Buy ASIQ on STON.fi</span> ↗</a>
+        <span class="btn disabled" role="status"><span class="ru">Торговля временно недоступна</span><span class="en">Trading temporarily unavailable</span></span>
         <a class="btn" href="https://t.me/asiqpai_bot" target="_blank" rel="noopener"><span class="ru">Открыть Mini App</span><span class="en">Open Mini App</span></a>
       </div>
       <div class="stats">
         <div class="stat"><b>TON</b><span><span class="ru">Сеть</span><span class="en">Network</span></span></div>
         <div class="stat"><b>ASIQ</b><span><span class="ru">Символ</span><span class="en">Symbol</span></span></div>
-        <div class="stat"><b>ASIQ / GRAM</b><span><span class="ru">Пара</span><span class="en">Pair</span></span></div>
-        <div class="stat"><b>STON.fi</b><span>DEX</span></div>
+        <div class="stat"><b>OFFLINE</b><span class="ru">Торговля временно недоступна</span><span class="en">Trading temporarily unavailable</span></div>
       </div>
     </header>
 
@@ -376,8 +376,7 @@
             <div class="row"><span><span class="ru">Название</span><span class="en">Name</span></span><b>ASIQ</b></div>
             <div class="row"><span><span class="ru">Символ</span><span class="en">Symbol</span></span><b>ASIQ</b></div>
             <div class="row"><span><span class="ru">Сеть</span><span class="en">Network</span></span><b>TON</b></div>
-            <div class="row"><span><span class="ru">Торговая пара</span><span class="en">Liquidity pair</span></span><b>ASIQ / GRAM</b></div>
-            <div class="row"><span>DEX</span><b>STON.fi</b></div>
+            <div class="row"><span><span class="ru">Торговля</span><span class="en">Trading</span></span><b><span class="ru">Временно недоступна</span><span class="en">Temporarily unavailable</span></b></div>
             <div class="row"><span>TON Domain</span><b>asiqpai.ton</b></div>
           </div>
         </article>
@@ -446,7 +445,6 @@
             <div class="kicker"><span class="ru">Доступно</span><span class="en">Available</span></div>
             <ul>
               <li><span class="ru">ASIQ Jetton запущен в TON</span><span class="en">ASIQ Jetton launched on TON</span></li>
-              <li><span class="ru">Ликвидность ASIQ / GRAM на STON.fi</span><span class="en">ASIQ / GRAM liquidity on STON.fi</span></li>
               <li><span class="ru">Telegram Mini App и авторизация</span><span class="en">Telegram Mini App and authentication</span></li>
               <li>TON Connect & ASIQ balance</li>
               <li><span class="ru">Daily Reward и вывод наград</span><span class="en">Daily Reward and withdrawal flow</span></li>
