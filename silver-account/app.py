@@ -70,7 +70,7 @@ def headers(r):
     r.headers["X-Frame-Options"]="DENY"
     r.headers["Referrer-Policy"]="no-referrer"
     r.headers["Cache-Control"]="no-store"
-    r.headers["Content-Security-Policy"]="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    r.headers["Content-Security-Policy"]="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
     return r
 @app.get("/health")
 def health():
