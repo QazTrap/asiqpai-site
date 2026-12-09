@@ -60,7 +60,7 @@ def parse(soup,url):
         for tag in card.find_all(["h2","h3","h4","h5","h6","p","strong","b","div","span","a"]):
             if tag.find_parent("table") or tag.find(["div","p","h2","h3","h4","table"]):continue
             t=norm(tag.get_text(" ",strip=True))
-            if t and len(t)<=180 and re.search(r"[A-Za-zА-Яа-яЁёӘәІіҢңҒғҮүҰұҚқӨө]",t) and t not in labels and t not in fields.values() and not re.search(r"^image$|^фото|^подробнее|^скачать",t,re.I):
+            if t and len(t)<=180 and re.search(r"[A-Za-zА-Яа-яЁёӘәІіҢңҒғҮүҰұҚқӨө]",t) and t not in labels and t not in fields.values() and not re.search(r"^image$|^фото|^подробнее|^скачать|^пресс[\\s–—-]*релиз|^описание$|^овал:",t,re.I):
                 name=t;break
         if not name:continue
         mintage=number(fields.get("mintage",""))
@@ -76,18 +76,22 @@ def main():
             break
         fresh=[]
         for row in items:
-            key=(row["name"],row["date"],row["face"],row["weight"],row["metal"])
+            key=tuple(row["photos"]) if row["photos"] else (row["name"],row["date"],row["face"],row["weight"],row["metal"])
             if key not in seen:seen.add(key);fresh.append(row)
         if not fresh:
             if page<=25:raise RuntimeError(f"Pagination repeated at {page}")
             break
         rows.extend(fresh);print("Page",page,"new",len(fresh),"photos",sum(bool(r["photos"]) for r in fresh),flush=True)
         time.sleep(1)
+    if any(re.search(r"^пресс[\s–—-]*релиз",row["name"],re.I) for row in rows):raise RuntimeError("Invalid coin name")
     if len(rows)<200:raise RuntimeError(f"Only {len(rows)} rows; refusing partial catalogue")
     if sum(len(r["photos"])==2 for r in rows)<len(rows)*.7:raise RuntimeError("Photo extraction incomplete; refusing to publish")
     if OUT.exists():
         prev=json.loads(OUT.read_text())
         if len(rows)<len(prev.get("coins",[])):raise RuntimeError("Unexpected catalogue shrink")
+        old_photos={tuple(x["photos"]) for x in prev.get("coins",[]) if x.get("photos")}
+        new_photos={tuple(x["photos"]) for x in rows if x.get("photos")}
+        if not old_photos.issubset(new_photos):raise RuntimeError("Some existing coin image pairs disappeared; preserving previous catalogue")
     OUT.parent.mkdir(exist_ok=True)
     payload={"source":BASE,"coins":rows}
     if OUT.exists() and json.loads(OUT.read_text()).get("coins")==rows:return
