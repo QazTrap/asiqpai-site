@@ -827,6 +827,21 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=5"
     },
     {
+      "name": "TOǴYZQUMALAQ",
+      "date": "2022-12-15",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "black proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/DuBOrfvTIRfvUCi2IwapmlXMpsRZoLuJb3GKX60o.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/jPxl7zX338oyW7UmAm1U8mtlOGRkkbYc34FBTDJU.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=5"
+    },
+    {
       "name": "FIFA WORLD CUP QATAR 2022",
       "date": "2022-12-02",
       "face": 100,
@@ -1082,7 +1097,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=7"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "МЕДЕО",
       "date": "2020-12-29",
       "face": 500,
       "weight": 24.0,
@@ -1247,7 +1262,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "QURAQ KÓRPE",
       "date": "2019-11-27",
       "face": 500,
       "weight": 31.1,
@@ -1307,7 +1322,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "РЫБЫ",
       "date": "2018-12-12",
       "face": 100,
       "weight": 25.0,
@@ -1322,7 +1337,172 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "СКОРПИОН",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/5AG0Z2EivIBPJokuqEQb7jhgpomLySvrREwxzirP.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/hJt2Xi5OjP3WfHhwnVcRo0FtTmhGJP0s2PKWjUDt.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
+    },
+    {
+      "name": "РАК",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/K7yo7Y005VNQ6XQSgf8xTtd8QohwMWSD9lfeM6So.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/XLAd7FXQGWTzwCKSgr98ROnmULX5L5v2xaQrxhXG.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
+    },
+    {
+      "name": "ВОДОЛЕЙ",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/i4xoiX1QhswkTeGGIIdZZTeKkIdNDWj1250Ax1Vs.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/0CChTUzcF0wJIEKgddpz8k3t0VIvkj40Mw60o7tp.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
+    },
+    {
+      "name": "ВЕСЫ",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/CBtBvnorEI9KvLlvmk5tis8u6UNcEGd7dZFS1Yed.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/0PGOxY1pGvERUOdzuBgBmCtuL0UrFqJuhNyhgxqn.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
+    },
+    {
+      "name": "БЛИЗНЕЦЫ",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/PnSRgarFhjHGwmStRdfqzPXO4zL9yFLVM9CajPbJ.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/evoLRybiRVphCaGg4w42AuyIo4s0tFEYBDvHbzzZ.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
+    },
+    {
+      "name": "ДЕВА",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/1I5dCOYXVMiOLfJnC1DkKLz59Cn2FcKLpJlvFfIi.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/jCeYHWtpS7zN5CykJkmNMLlfIhWymZb0ePjZZFgx.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
+    },
+    {
+      "name": "ТЕЛЕЦ",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/Fltkp3uUHJpgvglCvvB95556hZo1bC6PiuV6lK4k.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/qMukYYUO0p04RcJ00yKSG2g9P4XvzYPp2jrPJGHV.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
+    },
+    {
+      "name": "КОЗЕРОГ",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/OqEP6R3c3Kq11nHcabG4ty6N5W57JIowbSpz577o.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/3LpEqGEnKy2DBxmvOxMhU9P4fB2kMianGE9kIIIW.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
+    },
+    {
+      "name": "СТРЕЛЕЦ",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/N9DlxcuHQV2p8N8PCPmn7DMfT6LbUw9ueRRnFhrk.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/AZla6ADB7DDOdR0TCV5OMVqhss0ejbqoVC415PIf.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
+    },
+    {
+      "name": "ЛЕВ",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/YvGZb0ENuaqybmtG6knBv2tcOQJEhlpWKwca4kGs.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/s3karkBuaAsG9uefAFrdigkpHYcsvFI5fklI0iAn.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
+    },
+    {
+      "name": "ОВЕН",
+      "date": "2018-12-12",
+      "face": 100,
+      "weight": 25.0,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "925 Ag/ 10g Ta/ 15g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/SB4SMmettBzuHQ4aUDlKzTYBbwMxT0EEoOJz0y36.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/nsv1KJt02eYG49PxUQcrzOi4d7OIy94B3akzoB9n.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
+    },
+    {
+      "name": "C. АЙТБАЕВ «БАҚЫТ»",
       "date": "2018-12-05",
       "face": 500,
       "weight": 31.1,
@@ -1337,7 +1517,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "КӨКБӨРІ (5 000)",
       "date": "2018-11-28",
       "face": 5000,
       "weight": 777.5,
@@ -1352,7 +1532,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "КӨКБӨРІ (500)",
       "date": "2018-11-28",
       "face": 500,
       "weight": 31.1,
@@ -1367,7 +1547,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОД КАБАНА",
       "date": "2018-11-19",
       "face": 500,
       "weight": 31.1,
@@ -1382,7 +1562,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ШАРШЫ (орнамент)",
       "date": "2018-11-19",
       "face": 500,
       "weight": 24.0,
@@ -1397,7 +1577,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "СҮЙІНШІ",
       "date": "2018-09-12",
       "face": 500,
       "weight": 24.0,
@@ -1412,7 +1592,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ПОЧЕМУ У ЛАСТОЧКИ ХВОСТ РОЖКАМИ",
       "date": "2017-12-29",
       "face": 500,
       "weight": 24.0,
@@ -1427,7 +1607,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ТУМАР",
       "date": "2017-12-22",
       "face": 100,
       "weight": 31.1,
@@ -1442,7 +1622,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ШАШУ",
       "date": "2017-12-13",
       "face": 500,
       "weight": 24.0,
@@ -1457,7 +1637,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ДОМБЫРА",
       "date": "2017-11-29",
       "face": 500,
       "weight": 31.1,
@@ -1472,7 +1652,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "Ы. АЛТЫНСАРИН",
       "date": "2017-10-25",
       "face": 500,
       "weight": 31.1,
@@ -1487,7 +1667,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "БРЕМЕНСКИЕ МУЗЫКАНТЫ",
       "date": "2017-10-11",
       "face": 500,
       "weight": 24.0,
@@ -1502,7 +1682,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "АЛТЫН ДӘН ДАЛАСЫ",
       "date": "2017-09-13",
       "face": 500,
       "weight": 31.1,
@@ -1517,7 +1697,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ТЮЛЬПАН ГРЕЙГА",
       "date": "2017-09-13",
       "face": 500,
       "weight": 24.0,
@@ -1532,7 +1712,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "МОНЕТА БЛАГОПОЛУЧИЯ",
       "date": "2017-08-29",
       "face": 100,
       "weight": 39.3,
@@ -1547,7 +1727,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "АБЫЛАЙ ХАН",
       "date": "2017-08-09",
       "face": 500,
       "weight": 31.1,
@@ -1562,7 +1742,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОД СОБАКИ",
+      "date": "2017-08-09",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/b5soO1NM2suakHGWuEGELiMETQ9acmft0S9y0gep.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/GalqQOpIadYQbZbbB7dXStPrsMUPo7idf5lRo5gi.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
+    },
+    {
+      "name": "25 ЛЕТ НАЦИОНАЛЬНОМУ ОЛИМПИЙСКОМУ КОМИТЕТУ РК",
       "date": "2017-01-31",
       "face": 100,
       "weight": 31.1,
@@ -1577,7 +1772,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=10"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ҚАЗАҚ ВАЛЬСІ",
       "date": "2016-12-27",
       "face": 500,
       "weight": 31.1,
@@ -1592,7 +1787,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "С ДНЕМ РОЖДЕНИЯ",
       "date": "2016-12-20",
       "face": 100,
       "weight": 31.1,
@@ -1607,7 +1802,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ЛЮБОВЬ",
       "date": "2016-12-20",
       "face": 500,
       "weight": 31.1,
@@ -1622,7 +1817,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ҚЫРҚЫНАН ШЫҒАРУ",
       "date": "2016-11-25",
       "face": 500,
       "weight": 24.0,
@@ -1637,7 +1832,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "КҮЛТЕГІН",
       "date": "2016-11-04",
       "face": 500,
       "weight": 31.1,
@@ -1652,7 +1847,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ЛЕГЕНДА О ТАНГУНЕ",
       "date": "2016-09-16",
       "face": 500,
       "weight": 24.0,
@@ -1667,7 +1862,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "САКСАУЛ",
       "date": "2016-08-19",
       "face": 500,
       "weight": 24.0,
@@ -1682,7 +1877,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "АБУЛХАИР ХАН",
       "date": "2016-07-29",
       "face": 500,
       "weight": 31.1,
@@ -1697,7 +1892,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОД ПЕТУХА",
       "date": "2016-06-17",
       "face": 500,
       "weight": 31.1,
@@ -1712,7 +1907,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ОЛИМПИЙСКИЕ ИГРЫ 2016. ХУДОЖЕСТВЕННАЯ ГИМНАСТИКА",
       "date": "2016-05-24",
       "face": 100,
       "weight": 20.0,
@@ -1727,7 +1922,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ЧЕМПИОНАТ МИРА ПО БОКСУ СРЕДИ ЖЕНЩИН. АСТАНА 2016",
       "date": "2016-04-21",
       "face": 100,
       "weight": 24.0,
@@ -1742,7 +1937,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ПОДКОВА",
       "date": "2016-03-04",
       "face": 100,
       "weight": 31.1,
@@ -1757,7 +1952,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ПОДВЕСКА",
       "date": "2015-12-25",
       "face": 500,
       "weight": 31.1,
@@ -1772,7 +1967,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ХОДЖА НАСРЕДДИН (ВОСТОЧНАЯ СКАЗКА)",
+      "date": "2015-12-25",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 2000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/gkMopsTvq0iG1pZMCrU4WliFoSq6Uc0DuyFb38Nj.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/AYdd24lUp3rFpdXnxc0dPVhuPLhc4ITvNFBo1oZy.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
+    },
+    {
+      "name": "ВЕНЕРА-10",
       "date": "2015-12-25",
       "face": 500,
       "weight": 41.4,
@@ -1787,7 +1997,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "БАТА",
       "date": "2015-12-11",
       "face": 500,
       "weight": 31.1,
@@ -1802,7 +2012,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "УСТЮРТСКИЙ МУФЛОН",
+      "date": "2015-12-11",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/y8UZhM6WYhOq5u8O0LPwDQQ1PFzizRxjhC7cvsrJ.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/AGwmibLKN8NzA4JLaNHpGWYuVpTtqvcYKX49Lg7m.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
+    },
+    {
+      "name": "С НОВЫМ ГОДОМ",
       "date": "2015-12-11",
       "face": 100,
       "weight": 31.1,
@@ -1832,7 +2057,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "М. ГАБДУЛЛИН. 100 ЛЕТ",
       "date": "2015-11-13",
       "face": 500,
       "weight": 24.0,
@@ -1847,7 +2072,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "РАЙСКАЯ МУХОЛОВКА",
       "date": "2015-10-16",
       "face": 500,
       "weight": 31.1,
@@ -1862,7 +2087,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОД ОБЕЗЬЯНЫ",
+      "date": "2015-10-16",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/L0J5xINheqjYNrLYXsSEmjkm32pWatRE59csVaL5.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/1n8mRBiW87Rx84xpYZLlbvG873TnWvJN29yY6SyK.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
+    },
+    {
+      "name": "АБАЙ",
       "date": "2015-08-14",
       "face": 500,
       "weight": 31.1,
@@ -1877,7 +2117,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "АССАМБЛЕЕ НАРОДА КАЗАХСТАНА 20 ЛЕТ",
       "date": "2015-08-07",
       "face": 500,
       "weight": 24.0,
@@ -1892,7 +2132,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "550 ЛЕТ КАЗАХСКОМУ ХАНСТВУ",
       "date": "2015-06-30",
       "face": 500,
       "weight": 24.0,
@@ -1907,7 +2147,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "70 ЛЕТ ВЕЛИКОЙ ПОБЕДЕ",
       "date": "2015-03-31",
       "face": 500,
       "weight": 24.0,
@@ -1922,7 +2162,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ОЛИМПИЙСКИЕ ИГРЫ-2016. БАСКЕТБОЛ",
       "date": "2015-01-28",
       "face": 100,
       "weight": 24.0,
@@ -1937,7 +2177,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ТАЙКАЗАН",
       "date": "2015-01-28",
       "face": 500,
       "weight": 31.1,
@@ -1952,7 +2192,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "Ш. АЙМАНОВ. 100 ЛЕТ",
       "date": "2015-01-28",
       "face": 500,
       "weight": 24.0,
@@ -1967,7 +2207,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "БУРАН",
       "date": "2015-01-28",
       "face": 500,
       "weight": 41.4,
@@ -1982,7 +2222,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "АМИР ТИМУР",
       "date": "2015-01-28",
       "face": 100,
       "weight": 31.1,
@@ -1997,7 +2237,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "8 МАРТА",
+      "date": "2015-01-28",
+      "face": 100,
+      "weight": 31.1,
+      "diam": "45.00 мм",
+      "mintage": 4000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/oxQZMeESfvEKTo9uSNm3kTP0PcgPMEawQlH5zk4C.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/YQ60MFImsrwtZvdLhL5pp4Rs2BJElGWFwFxuWssB.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
+    },
+    {
+      "name": "МАМА",
       "date": "2014-12-21",
       "face": 500,
       "weight": 31.1,
@@ -2012,7 +2267,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "СIРКО",
       "date": "2014-12-19",
       "face": 500,
       "weight": 31.1,
@@ -2027,7 +2282,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ПОДСНЕЖНИК",
+      "date": "2014-12-19",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/BPgDW1p98vjwAqDxkIX9BcpdmYkXJUwC1KuTWM0c.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/m2dhrYSnExttJQENHi265RXTsp83anPNGyVskrs9.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
+    },
+    {
+      "name": "ЛЕБЕДЬ-КЛИКУН",
       "date": "2014-12-19",
       "face": 100,
       "weight": 24.0,
@@ -2042,7 +2312,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=13"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОД ОВЦЫ",
       "date": "2014-11-21",
       "face": 500,
       "weight": 31.1,
@@ -2057,7 +2327,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ШОКАН",
       "date": "2014-10-24",
       "face": 500,
       "weight": 31.1,
@@ -2072,7 +2342,37 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "КОКПАР",
+      "date": "2014-10-24",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/fn9ena2MT3kFbKyNONpbP4FsI7x2SPu4OTVxia4v.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/gYSraJkWVDYnunNEFX4YUPaleChEPWQAtVN8G4PK.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
+    },
+    {
+      "name": "МАНУЛ",
+      "date": "2014-10-24",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/DolgCEwLqeOSjDyYntloC0IUw4VJcLnMICg3A7hB.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/RBpM1M7UvcdJf3wVX6CiiMST1scETqN2F51cQ1Hp.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
+    },
+    {
+      "name": "Т. ШЕВЧЕНКО. 200 ЛЕТ",
       "date": "2014-09-12",
       "face": 500,
       "weight": 31.1,
@@ -2083,6 +2383,21 @@
       "photos": [
         "https://nationalbank.kz/image/resize/250/250/coins/0bLuWlsdKjtW02hSDRNhkbAGkmUkneBbttr4qmkr.jpeg",
         "https://nationalbank.kz/image/resize/250/250/coins/0fvGqY8TBEcTDZ9lLzuq21ZADQKuGnNvmodM2YOR.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
+    },
+    {
+      "name": "ТӨБЕТ",
+      "date": "2014-09-12",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/v6VqAeq2ZkAx41fwm8YJ91c3KvaDX4bFthqnIK1w.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/DOHeyGq1W64SwNFPOhjlO1Ehmh5Qujmob55eTpEH.jpg"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
     },
@@ -2102,7 +2417,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОД ЛОШАДИ",
       "date": "2013-12-03",
       "face": 500,
       "weight": 31.1,
@@ -2117,7 +2432,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ШУРАЛЕ",
       "date": "2013-11-13",
       "face": 500,
       "weight": 31.1,
@@ -2132,7 +2447,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "КАСПИЙСКИЙ ТЮЛЕНЬ",
       "date": "2013-11-13",
       "face": 500,
       "weight": 24.0,
@@ -2147,7 +2462,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "РОДИНА ЯБЛОК",
+      "date": "2013-11-13",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 7000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/Aa6W2u4AJho0vwNV4MS4T6QsQcLDzVJYJSJMLY72.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/KoOCtbZqiVe61v4E6s01iuh8kVW46ozta159LFoQ.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
+    },
+    {
+      "name": "МКС (МЕЖДУНАРОДНАЯ КОСМИЧЕСКАЯ СТАНЦИЯ)",
       "date": "2013-10-18",
       "face": 500,
       "weight": 41.4,
@@ -2162,7 +2492,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=14"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ЧЕМПИОНАТ МИРА ПО БОКСУ. АЛМАТЫ 2013",
       "date": "2013-10-04",
       "face": 100,
       "weight": 31.1,
@@ -2177,7 +2507,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ДЛИННОИГЛЫЙ ЕЖ",
       "date": "2013-06-07",
       "face": 500,
       "weight": 31.1,
@@ -2192,7 +2522,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "10 ЛЕТ СЪЕЗДУ ЛИДЕРОВ МИРОВЫХ И ТРАДИЦИОННЫХ РЕЛИГИЙ",
       "date": "2013-07-03",
       "face": 500,
       "weight": 31.1,
@@ -2207,7 +2537,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ОЛИМПИЙСКИЕ ИГРЫ-2016. ПРЫЖКИ С ШЕСТОМ",
       "date": "2013-05-28",
       "face": 100,
       "weight": 24.0,
@@ -2222,7 +2552,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ОЛИМПИЙСКИЕ ИГРЫ 2014. ХОККЕЙ С ШАЙБОЙ",
       "date": "2013-05-28",
       "face": 100,
       "weight": 31.1,
@@ -2237,7 +2567,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "СУЙИНДИР",
       "date": "2013-04-19",
       "face": 500,
       "weight": 31.1,
@@ -2252,7 +2582,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "АРХАР",
+      "date": "2013-04-19",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/3znFvYfeODesBkIKMyQFik5SgHLZK2nXlXCrsEKW.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/7roQmBQQBCt4Oe73yvHUXzDcyPdewphT3ytfPmOH.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
+    },
+    {
+      "name": "БЕЛЫЙ АИСТ",
       "date": "2012-12-20",
       "face": 100,
       "weight": 24.0,
@@ -2267,7 +2612,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "20 ЛЕТ ДКБ И 10 ЛЕТ ОДКБ",
       "date": "2012-12-20",
       "face": 500,
       "weight": 31.1,
@@ -2282,7 +2627,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "СУЛТАН БЕЙБАРС",
       "date": "2012-12-20",
       "face": 100,
       "weight": 31.1,
@@ -2312,7 +2657,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ПЕТРОГЛИФЫ ТАМГАЛЫ (ПОЗОЛОТА)",
       "date": "2012-12-20",
       "face": 500,
       "weight": 24.0,
@@ -2327,7 +2672,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОД ЗМЕИ",
       "date": "2012-11-23",
       "face": 500,
       "weight": 31.1,
@@ -2342,7 +2687,22 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ЛОСЬ. НАКЛАДКА",
+      "date": "2012-11-23",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/kbXl7nHKgXNdXy5kLMtxvf4ZGtpj7axAn1Smsr40.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/UlrloTTlm8y7iChhbn0z3EFu05lkbgiq4diOSN75.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
+    },
+    {
+      "name": "БОГОМОЛ",
       "date": "2012-08-24",
       "face": 500,
       "weight": 31.1,
@@ -2357,7 +2717,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "БАЙКОНУР",
       "date": "2012-07-27",
       "face": 500,
       "weight": 41.4,
@@ -2387,7 +2747,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "КОЛОБОК",
       "date": "2012-04-28",
       "face": 500,
       "weight": 31.1,
@@ -2402,7 +2762,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "КОСМИЧЕСКАЯ СТАНЦИЯ «МИР»",
       "date": "2012-04-28",
       "face": 500,
       "weight": 41.4,
@@ -2417,7 +2777,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ПРАЗДНИК НАУРЫЗ",
       "date": "2012-03-20",
       "face": 500,
       "weight": 31.1,
@@ -2432,7 +2792,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "Д.А. КУНАЕВ. 100 ЛЕТ",
       "date": "2012-01-07",
       "face": 500,
       "weight": 31.1,
@@ -2462,7 +2822,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОД ДРАКОНА",
       "date": "2011-12-20",
       "face": 500,
       "weight": 31.1,
@@ -2477,7 +2837,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ГОЛОВА ЛОСЯ",
       "date": "2011-10-29",
       "face": 500,
       "weight": 31.1,
@@ -2492,7 +2852,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "АЙТЫС",
       "date": "2011-10-18",
       "face": 500,
       "weight": 31.1,
@@ -2507,7 +2867,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=17"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "ИССЫКСКИЙ ВОЖДЬ",
       "date": "2011-09-23",
       "face": 500,
       "weight": 31.1,
@@ -2522,7 +2882,7 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=17"
     },
     {
-      "name": "Пресс-релиз",
+      "name": "АЛДАР-КӨСЕ",
       "date": "2011-08-20",
       "face": 500,
       "weight": 31.1,
@@ -4050,7 +4410,67 @@
         "https://nationalbank.kz/image/resize/250/250/coins/CfWLfFHRMaEXPK1oguNIUPd0FZlZt63AdzfZd6Je.jpeg"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=25"
+    },
+    {
+      "name": "СЕРИЯ МОНЕТ, ПОСВЯЩЕННЫХ 150-ЛЕТИЮ АБАЯ КУНАНБАЕВА",
+      "date": "1995-12-05",
+      "face": 100,
+      "weight": 24.0,
+      "diam": "37.00 мм",
+      "mintage": 6000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/hH2vqWN4K98WSSlkVGmqETN5SVlpNGWAeEUDn71F.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/6IAZ7OwvaH8dLlSHdpYktex3qLNmJHfcrzfS2QzN.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=25"
+    },
+    {
+      "name": "СЕРИЯ МОНЕТ, ПОСВЯЩЕННЫХ 150-ЛЕТИЮ АБАЯ КУНАНБАЕВА",
+      "date": "1995-12-05",
+      "face": 100,
+      "weight": 24.0,
+      "diam": "37.00 мм",
+      "mintage": 6000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/LIBtHLfnOGNsV5m9pkESQHfTxHnLvICVXyYY5J6a.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/VOIhetLBvjq0yt0DiS5CUpKHWGb9SGWXLJffT3BZ.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=25"
+    },
+    {
+      "name": "СЕРИЯ МОНЕТ, ПОСВЯЩЕННЫХ 150-ЛЕТИЮ АБАЯ КУНАНБАЕВА",
+      "date": "1995-12-05",
+      "face": 100,
+      "weight": 24.0,
+      "diam": "37.00 мм",
+      "mintage": 6000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/womtab0HibmtKyEUb6Ktnzz3ZUpuzkd8LnEHFUL6.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/eGbqRbtnJ8E9ClIHRkTZx05X2x4D1VcR07QeKQRi.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=25"
+    },
+    {
+      "name": "СЕРИЯ МОНЕТ, ПОСВЯЩЕННЫХ 150-ЛЕТИЮ АБАЯ КУНАНБАЕВА",
+      "date": "1995-12-05",
+      "face": 100,
+      "weight": 24.0,
+      "diam": "37.00 мм",
+      "mintage": 6000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/PrgobRqypX03bo6Ny8XX2A1LoP3GRP6q4sn5Xc7z.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/4A9WHJqcHnIVpZqUMwJmf0RMpNJeMMGKjHlICc6V.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=25"
     }
   ],
-  "updatedAt": "2026-12-09T05:38:50.109091+00:00"
+  "updatedAt": "2026-12-09T05:59:01.748504+00:00"
 }
