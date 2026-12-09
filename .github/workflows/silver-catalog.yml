@@ -24,6 +24,7 @@ jobs:
           python-version: '3.12'
       - run: pip install requests beautifulsoup4 pillow numpy scipy
       - run: python scripts/import_silver_catalog.py
+      - run: python scripts/prepare_coin_photos.py --selftest
       - run: python scripts/prepare_coin_photos.py
       - name: Save catalogue if changed
         run: |
