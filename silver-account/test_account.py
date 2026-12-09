@@ -24,5 +24,26 @@ class AccountTests(unittest.TestCase):
         self.assertEqual(self.c.get("/api/me",base_url="https://test.local").json["user"]["city"],"Астана")
         self.assertEqual(self.send("/api/register",d,client=other).status_code,409)
         with db() as c:self.assertNotEqual(c.execute("SELECT password FROM users").fetchone()[0],d["password"])
+    def test_remember(self):
+        import time
+        d={"login":"remember_user","name":"Тест","password":"abcdefgh","password_confirm":"wrong","remember":True}
+        self.assertEqual(self.send("/api/register",d).status_code,400)
+        d["password_confirm"]=d["password"]
+        r=self.send("/api/register",d)
+        self.assertEqual(r.status_code,201)
+        self.assertIn("Expires=",r.headers["Set-Cookie"])
+        self.assertIn("HttpOnly",r.headers["Set-Cookie"])
+        self.assertIn("Secure",r.headers["Set-Cookie"])
+        with db() as c:
+            self.assertGreater(c.execute("SELECT max(expires) FROM sessions").fetchone()[0],int(time.time())+89*86400)
+        self.assertEqual(self.send("/api/logout",{}).status_code,200)
+        self.assertIsNone(self.c.get("/api/me",base_url="https://test.local").json["user"])
+        d["remember"]=False
+        r=self.send("/api/login",d)
+        self.assertEqual(r.status_code,200)
+        self.assertNotIn("Expires=",r.headers["Set-Cookie"])
+        with db() as c:
+            c.execute("UPDATE sessions SET expires=? WHERE user_id=(SELECT id FROM users WHERE login=?)",(int(time.time())-1,d["login"]))
+        self.assertIsNone(self.c.get("/api/me",base_url="https://test.local").json["user"])
     def test_health(self):self.assertEqual(self.c.get("/health").status_code,200)
 if __name__=="__main__":unittest.main()
