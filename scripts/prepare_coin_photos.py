@@ -5,13 +5,12 @@ from pathlib import Path
 import hashlib,json
 import numpy as np
 import requests
-from PIL import Image,ImageDraw
+from PIL import Image
 from scipy import ndimage as ndi
-from scipy.spatial import ConvexHull,QhullError
 
 ROOT=Path("data/coin-photos")
-MANIFEST=ROOT/"manifest.json"
-VERSION=ROOT/"processed-v2.json"
+MANIFEST=ROOT/"manifest-v3.json"
+VERSION=ROOT/"processed-v3.json"
 ROOT.mkdir(parents=True,exist_ok=True)
 manifest=json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
 done=set(json.loads(VERSION.read_text())) if VERSION.exists() else set()
@@ -47,22 +46,29 @@ def remove_background(original):
     solid=labels==counts.argmax()
     if solid.mean()<.18 or solid.mean()>.985:return None
     if not solid[h//2,w//2]:return None
-    # Close very small breaks in the outline. Restore convex coin rims only if
-    # the original silhouette is already nearly convex; retain unusual shapes.
+    # Accept only a well-defined, nearly circular/elliptical silhouette.
+    # If white metal merges into the background, or the coin is irregular,
+    # keep the issuer's unaltered original rather than inventing an edge.
+    yy0,xx0=np.nonzero(solid)
+    left,right=xx0.min(),xx0.max()
+    top,bottom=yy0.min(),yy0.max()
+    if min(left,top,w-1-right,h-1-bottom)<2:return None
+    cx,cy=(left+right)/2,(top+bottom)/2
+    rx,ry=(right-left+1)/2,(bottom-top+1)/2
+    if min(rx,ry)<16 or not .90<=rx/ry<=1.11:return None
+    gy,gx=np.ogrid[:h,:w]
+    ellipse=((gx-cx)/rx)**2+((gy-cy)/ry)**2<=1
+    union=np.count_nonzero(ellipse|solid)
+    if not union or np.count_nonzero(ellipse&solid)/union<.985:return None
+    boundary=solid&~ndi.binary_erosion(solid)
+    by,bx=np.nonzero(boundary)
+    radial=np.sqrt(((bx-cx)/rx)**2+((by-cy)/ry)**2)
+    if np.quantile(np.abs(radial-1),.99)>.025:return None
+    # Do not reconstruct clipped rims; only close tiny pixel-level breaks.
     padded=np.pad(solid,3,mode="edge")
     solid=ndi.binary_closing(padded,iterations=1)[3:-3,3:-3]
     solid=ndi.binary_fill_holes(solid)
-    yy,xx=np.nonzero(solid)
-    try:
-        points=np.column_stack((xx,yy))
-        hull=ConvexHull(points)
-        mask=Image.new("1",(w,h))
-        ImageDraw.Draw(mask).polygon([tuple(p) for p in points[hull.vertices]],fill=1)
-        convex=np.array(mask,dtype=bool)
-        if convex.sum() and .91<=solid.sum()/convex.sum()<=1.0:
-            # Only correct shallow recesses, never bridge large cut-outs.
-            solid |= convex & (ndi.distance_transform_edt(~solid)<=3)
-    except QhullError:pass
+    if np.count_nonzero(ellipse ^ solid)/union>.015:return None
     # Smooth the silhouette at subpixel scale, and remove white matte from
     # semi-transparent boundary pixels only. All opaque interior RGB is unchanged.
     signed=ndi.distance_transform_edt(solid)-ndi.distance_transform_edt(~solid)
@@ -87,7 +93,7 @@ def process(u):
             if original.width*original.height>4_000_000:return u,False,None
             im=remove_background(original)
             if im is None:return u,True,None
-            name=hashlib.sha256(("smooth-v2:"+u).encode()).hexdigest()[:24]+".png"
+            name=hashlib.sha256(("strict-v3:"+u).encode()).hexdigest()[:24]+".png"
             im.save(ROOT/name,optimize=True)
             return u,True,name
     except Exception as e:
@@ -104,4 +110,4 @@ with ThreadPoolExecutor(max_workers=5) as pool:
         done.add(u)
 MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
 VERSION.write_text(json.dumps(sorted(done),ensure_ascii=False,indent=2)+"\n")
-print("Version 2 checked:",len(done),"transparent copies:",sum(v is not None for v in manifest.values()),flush=True)
+print("Version 3 checked:",len(done),"transparent copies:",sum(v is not None for v in manifest.values()),flush=True)
