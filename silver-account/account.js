@@ -1,0 +1,13 @@
+"use strict";
+const $=id=>document.getElementById(id);
+let register=false;
+async function api(path,method="GET",data){const r=await fetch(path,{method,headers:data!==undefined?{"Content-Type":"application/json"}:{},body:data!==undefined?JSON.stringify(data):undefined,credentials:"same-origin"});const j=await r.json();if(!r.ok)throw Error(j.error||"Не удалось выполнить запрос.");return j}
+function message(t){$("status").textContent=t}
+function mode(v){register=v;$("name-wrap").hidden=!v;$("hint").hidden=!v;$("auth").elements.name.required=v;$("auth").elements.password.minLength=v?12:1;$("auth").elements.password.autocomplete=v?"new-password":"current-password";$("submit").textContent=v?"Создать аккаунт":"Войти";message("")}
+$("tab-login").onclick=()=>mode(false);$("tab-register").onclick=()=>mode(true);
+async function refresh(){const {user}=await api("/api/me");$("guest").hidden=!!user;$("profile").hidden=!user;if(user){$("user-label").textContent=user.login;$("edit").elements.name.value=user.display_name;$("edit").elements.city.value=user.city}}
+async function run(f,action){const b=f.querySelector("button");b.disabled=true;try{await action()}catch(e){message(e.message)}finally{b.disabled=false}}
+$("auth").onsubmit=e=>{e.preventDefault();run(e.currentTarget,async()=>{await api(register?"/api/register":"/api/login","POST",Object.fromEntries(new FormData($("auth"))));$("auth").reset();await refresh();message("Вы вошли в личный кабинет.")})};
+$("edit").onsubmit=e=>{e.preventDefault();run(e.currentTarget,async()=>{await api("/api/profile","PUT",Object.fromEntries(new FormData($("edit"))));await refresh();message("Профиль сохранён.")})};
+$("logout").onclick=async()=>{try{await api("/api/logout","POST",{});await refresh();message("Вы вышли из аккаунта.")}catch(e){message(e.message)}};
+mode(false);refresh().catch(e=>message("Сервер недоступен. "+e.message));
