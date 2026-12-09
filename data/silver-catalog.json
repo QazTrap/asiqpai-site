@@ -4472,5 +4472,247 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=25"
     }
   ],
-  "updatedAt": "2026-12-09T05:59:01.748504+00:00"
+  "investmentCoins": [
+    {
+      "name": "KÓKBÓRI (10 теңге, uncirculated)",
+      "date": "2023-11-08",
+      "face": 10,
+      "weight": 311.0,
+      "diam": "75.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "uncirculated",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/4xecD7opsWBlWgODqPXPST9PUFP92Jot8X4AL5l4.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/9eyZzVpSVudMSyCSVPHuo5IYcv8PTEbpKNyowUCV.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/78"
+    },
+    {
+      "name": "KÓKBÓRI (5 теңге, uncirculated)",
+      "date": "2023-11-08",
+      "face": 5,
+      "weight": 155.5,
+      "diam": "65.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "uncirculated",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/aSEIx6bc8JZVhJwUVjZHfdmjpHFpw0kppVRU7HmT.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/xFboaT4ZVXqyIQbJCs2yB4ryUeFWGSXRGjSpULtR.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/78"
+    },
+    {
+      "name": "KÓKBÓRI (2 теңге, uncirculated)",
+      "date": "2023-11-08",
+      "face": 2,
+      "weight": 62.2,
+      "diam": "50.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "uncirculated",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/O3EJFgYxGzmB944MD0EAY9dR48xNhTcpZYvKYz1Y.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/patsE6g60VaDypkfHgExXxcEUsCRjpK0Jiw5Wqu0.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/78"
+    },
+    {
+      "name": "KÓKBÓRI (1 теңге, uncirculated)",
+      "date": "2023-11-08",
+      "face": 1,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "uncirculated",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/UT8lN4F9JplqVuB1ZZJPY0lONW5E1C3iIFM6FtIU.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/0t3qPIXn2aaWIgr1krATTTwwcw3Rr9MoTdF3AzB3.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/78"
+    },
+    {
+      "name": "KÓKBÓRI (10 теңге, proof)",
+      "date": "2023-11-08",
+      "face": 10,
+      "weight": 311.0,
+      "diam": "75.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/llPHj1lmYUJGkKcVc5IpH1rJaKTQIljlgkNzKNBF.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/bed0Xq6l3KJDG2HBCA7UC4mqxmoNBBp1F9S0AqjZ.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/78"
+    },
+    {
+      "name": "KÓKBÓRI (5 теңге, proof)",
+      "date": "2023-11-08",
+      "face": 5,
+      "weight": 155.5,
+      "diam": "65.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/D62lZ1kXKR84LLRAUKe8ZcBsfb5xg2P2DPiotLRT.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/aO3i6h6o8DBXw17PMwRuSHDi3sRHeIQKkFmnL4nY.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/78"
+    },
+    {
+      "name": "KÓKBÓRI (2 теңге, proof)",
+      "date": "2023-11-08",
+      "face": 2,
+      "weight": 62.2,
+      "diam": "50.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/8qY1VAzDDq4j14iAghNEjDlDr2WZhxAyj4tIISp9.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/p5onJRziD7lliz4Z2Z4HBCDHEgmHNEpwWWyUTfGr.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/78"
+    },
+    {
+      "name": "KÓKBÓRI (1 теңге, proof)",
+      "date": "2023-11-08",
+      "face": 1,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/OrrLhOI3c8k0IGq6D6BLHXrnbWJJ3fqXPrGFs7mM.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/Dt20eTa19eg6IxFRbtSg37n1FWl9rQ0OQrgLnG2i.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/78"
+    },
+    {
+      "name": "KÚMIS BARYS (10 TEŃGE)",
+      "date": "2020-08-17",
+      "face": 10,
+      "weight": 311.0,
+      "diam": "75.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/Xvq5lOMcdkioY9p9qZ333GXDFWV2RwbE40YmoPWN.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/M5FUV8Q4g5CG8A7nbfid6JW3VhpxvcLnB5Pjuwqr.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
+    },
+    {
+      "name": "KÚMIS BARYS (5 TEŃGE)",
+      "date": "2020-08-17",
+      "face": 5,
+      "weight": 155.5,
+      "diam": "65.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/N31W1z3d3gpM3Ze7lwfQETQPdHUluOQJYSSEnROP.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/qyNGxpbya44LvNbyG9NtsyzwyGycbHPxiPMbGI0p.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
+    },
+    {
+      "name": "KÚMIS BARYS (2 TEŃGE)",
+      "date": "2020-08-17",
+      "face": 2,
+      "weight": 62.2,
+      "diam": "50.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/nvCc203GqfTsVPFhALDSw4KVufQKX8k6qZzUhkdO.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/XreX4xKy3OMRYq8eEW7f2Vfx2U7pto2BP6VfY3Aq.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
+    },
+    {
+      "name": "KÚMIS BARYS (1 TEŃGE)",
+      "date": "2020-08-17",
+      "face": 1,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/BP4xgNac3GBprzrSE8gL3S46pH6YMy3EbohqxYBz.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/rm1gKXdkv8ugOIi2ZBYV7W3vj8mEKPM1mKzPX4Jd.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
+    },
+    {
+      "name": "СЕРЕБРЯНЫЙ БАРС (10 ТЕНГЕ)",
+      "date": "2009-11-27",
+      "face": 10,
+      "weight": 311.0,
+      "diam": "75.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/DFTm49DjUclHZGNl8rCGIdxy5CRLG5E0dZle0Kiw.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/8j5LAzmKLlmXdFYWdlqgwhe84vW7YYI6VwgiXLGu.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
+    },
+    {
+      "name": "СЕРЕБРЯНЫЙ БАРС (5 ТЕНГЕ)",
+      "date": "2009-11-27",
+      "face": 5,
+      "weight": 155.5,
+      "diam": "65.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/JG93qOAl6vbsOitz9LhkevAeRZjU2kn9ssRY1puL.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/Js2PdeqoXWABiNfIsSk0iLik7wUevS2csmhpFovM.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
+    },
+    {
+      "name": "СЕРЕБРЯНЫЙ БАРС (2 ТЕНГЕ)",
+      "date": "2009-11-27",
+      "face": 2,
+      "weight": 62.2,
+      "diam": "50.00 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/OgwbuVwDE8wyFTH3vn4kduyahircTK6MMDemQ0Ak.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/QAT5ER6igmzTYd2YbL8QpdRf84q2CtYVBtEZ2To5.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
+    },
+    {
+      "name": "СЕРЕБРЯНЫЙ БАРС (1 ТЕНГЕ)",
+      "date": "2009-11-27",
+      "face": 1,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": null,
+      "metal": "Ag 999,9",
+      "quality": "",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/yK7z9skhOTyR5ixFsJYIG2BgrMaIYkEDwZV3iuk5.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/JKb4duezN0dNa0TlET3psK3XGphJqIlKpcsIw1Sx.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
+    }
+  ],
+  "updatedAt": "2026-12-09T10:43:22.027192+00:00"
 }
