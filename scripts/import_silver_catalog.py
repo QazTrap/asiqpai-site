@@ -66,6 +66,32 @@ def parse(soup,url):
         mintage=number(fields.get("mintage",""))
         result.append({"name":name,"date":date,"face":int(face),"weight":weight,"diam":fields.get("diam",""),"mintage":int(mintage) if mintage else None,"metal":metal,"quality":fields.get("quality",""),"photos":photos,"source":url})
     return result
+def investment_coins():
+    """Match each official investment card by issue date, denomination and quality."""
+    result=[]
+    expected={}
+    for date,qualities in (("2023-11-08",("proof","uncirculated")),("2020-08-17",("",)),("2009-11-27",("",))):
+        for quality in qualities:
+            for face,weight in ((1,31.1),(2,62.2),(5,155.5),(10,311)):
+                expected[(date,face,quality)]=weight
+    for category in (78,8):
+        url=f"https://nationalbank.kz/ru/catalog/categories/detail/{category}"
+        for row in parse(getpage(url),url):
+            quality=row["quality"].lower().strip() if category==78 else ""
+            key=(row["date"],row["face"],quality)
+            if key not in expected:continue
+            if abs(row["weight"]-expected[key])>.001 or not re.search(r"999[.,]9",row["metal"]):
+                raise RuntimeError(f"Unexpected investment specifications: {key}")
+            if len(row["photos"])!=2 or len(set(row["photos"]))!=2:
+                raise RuntimeError(f"Missing official photo pair: {key}")
+            if any((r["date"],r["face"],r["quality"])==key for r in result):
+                raise RuntimeError(f"Duplicate investment coin: {key}")
+            row["quality"]=quality
+            result.append(row)
+    if len(result)!=16 or {(r["date"],r["face"],r["quality"]) for r in result}!=set(expected):
+        raise RuntimeError(f"Investment catalogue incomplete: {len(result)} of 16")
+    return sorted(result,key=lambda r:(r["date"],r["quality"],r["face"]),reverse=True)
+
 def main():
     rows=[];seen=set()
     for page in range(1,51):
@@ -93,8 +119,15 @@ def main():
         new_photos={tuple(x["photos"]) for x in rows if x.get("photos")}
         if not old_photos.issubset(new_photos):raise RuntimeError("Some existing coin image pairs disappeared; preserving previous catalogue")
     OUT.parent.mkdir(exist_ok=True)
-    payload={"source":BASE,"coins":rows}
-    if OUT.exists() and json.loads(OUT.read_text()).get("coins")==rows:return
+    previous=json.loads(OUT.read_text()) if OUT.exists() else {}
+    try:
+        investments=investment_coins()
+        print("Investment coin photo pairs:",len(investments),flush=True)
+    except Exception as exc:
+        print("Investment sync failed; preserving previous photo pairs:",exc,flush=True)
+        investments=previous.get("investmentCoins",[])
+    payload={"source":BASE,"coins":rows,"investmentCoins":investments}
+    if previous.get("coins")==rows and previous.get("investmentCoins",[])==investments:return
     payload["updatedAt"]=dt.datetime.now(dt.timezone.utc).isoformat()
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 if __name__=="__main__":main()

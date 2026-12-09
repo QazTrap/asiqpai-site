@@ -16,7 +16,7 @@ ROOT.mkdir(parents=True,exist_ok=True)
 manifest=json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
 done=set(json.loads(VERSION.read_text())) if VERSION.exists() else set()
 catalog=json.loads(Path("data/silver-catalog.json").read_text())
-urls=list(dict.fromkeys(u for c in catalog["coins"] for u in c["photos"]))
+urls=list(dict.fromkeys(u for c in catalog["coins"]+catalog.get("investmentCoins",[]) for u in c["photos"]))
 
 def remove_background(original):
     im=original.convert("RGBA")
