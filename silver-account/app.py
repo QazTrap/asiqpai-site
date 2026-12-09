@@ -9,7 +9,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 app=Flask(__name__)
 app.config.update(SECRET_KEY=os.environ.get("SILVER_SECRET"), SESSION_COOKIE_SECURE=True,
     SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax",
-    MAX_CONTENT_LENGTH=2*1024*1024, PERMANENT_SESSION_LIFETIME=86400)
+    MAX_CONTENT_LENGTH=2*1024*1024, PERMANENT_SESSION_LIFETIME=90*86400, SESSION_REFRESH_EACH_REQUEST=False)
 DB=Path(os.environ.get("SILVER_DB","/data/silver.sqlite3"))
 SITE=Path(__file__).parent
 ORIGIN=os.environ.get("SILVER_ORIGIN","").rstrip("/")
@@ -54,10 +54,13 @@ def limit(c,key,maxcount,window):
     now=int(time.time());c.execute("DELETE FROM attempts WHERE reset<=?",(now,))
     c.execute("INSERT INTO attempts(key,count,reset) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1",(key,now+window))
     return c.execute("SELECT count FROM attempts WHERE key=?",(key,)).fetchone()[0]<=maxcount
-def start(c,uid):
-    token=secrets.token_urlsafe(32);session.clear();session["token"]=token;session.permanent=True
+def start(c,uid,remember=False):
+    old=session.get("token")
+    if isinstance(old,str):c.execute("DELETE FROM sessions WHERE token=?",(digest(old),))
+    token=secrets.token_urlsafe(32);session.clear();session["token"]=token;session.permanent=remember is True
+    lifetime=90*86400 if remember is True else 86400
     c.execute("DELETE FROM sessions WHERE expires<=?",(int(time.time()),))
-    c.execute("INSERT INTO sessions VALUES(?,?,?)",(digest(token),uid,int(time.time())+86400))
+    c.execute("INSERT INTO sessions VALUES(?,?,?)",(digest(token),uid,int(time.time())+lifetime))
 
 @app.before_request
 def protect():
@@ -89,14 +92,15 @@ def me():
 @app.post("/api/register")
 def register():
     d=body();login=clean(d.get("login"),40).lower();password=d.get("password");name=clean(d.get("name"),60)
-    if not re.fullmatch(r"[a-z0-9_]{4,32}",login) or not isinstance(password,str) or not 12<=len(password)<=128 or not name:
-        return err("Логин: 4–32 латинских символа, цифры или _. Пароль: 12–128 символов. Укажите имя.")
+    if not re.fullmatch(r"[a-z0-9_]{4,32}",login) or not isinstance(password,str) or not 8<=len(password)<=128 or not name:
+        return err("Логин: 4–32 латинских символа, цифры или _. Пароль: 8–128 символов. Укажите имя.")
+    if "password_confirm" in d and d["password_confirm"]!=password:return err("Пароли не совпадают.")
     with db() as c:
         if not limit(c,"register:"+str(request.remote_addr),12,3600):return err("Слишком много попыток. Попробуйте позже.",429)
         try:
             uid=c.execute("INSERT INTO users(login,password,display_name,created) VALUES(?,?,?,?)",(login,generate_password_hash(password,method="scrypt"),name,int(time.time()))).lastrowid
         except sqlite3.IntegrityError:return err("Этот логин уже занят.",409)
-        start(c,uid)
+        start(c,uid,d.get("remember") is True)
     return jsonify(ok=True),201
 @app.post("/api/login")
 def login():
@@ -107,7 +111,7 @@ def login():
         u=c.execute("SELECT id,password FROM users WHERE login=?",(name,)).fetchone()
         if not u or not check_password_hash(u["password"],password):return err("Неверный логин или пароль.",401)
         c.execute("DELETE FROM attempts WHERE key=?",("account:"+name,))
-        start(c,u["id"])
+        start(c,u["id"],d.get("remember") is True)
     return jsonify(ok=True)
 @app.post("/api/logout")
 def logout():
