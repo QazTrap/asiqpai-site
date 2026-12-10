@@ -24,23 +24,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install requests==2.32.5 Pillow==11.3.0
+      - run: python -m pip install requests==2.32.5 Pillow==11.3.0 PyMuPDF==1.26.5
       - run: python scripts/recover_rectangular_photos.py
-      - name: Save official Boxing reverse for visual review
+      - name: Extract complete official Boxing photographs for review
         run: |
           python - <<'PY'
-          import io, requests
-          from PIL import Image
+          import requests, fitz, io
           from pathlib import Path
-          url = "https://nationalbank.kz/image/resize/400/600/coins/iNg6CbAcjTpksVgDvF29elVIOORRjJguSK2BZ2uA.jpg"
-          path = Path("data/coin-photos/boxing-2016-review.png")
-          if not path.exists():
-              response = requests.get(url, timeout=25)
-              response.raise_for_status()
-              im = Image.open(io.BytesIO(response.content))
-              im.load()
-              assert im.size == (400,600), im.size
-              im.convert("RGBA").save(path)
+          from PIL import Image
+          root=Path("data/coin-photos")
+          sources=[("https://nationalbank.kz/file/download/24479", "press", [0,1]),("https://nationalbank.kz/file/download/6092","press-alt",[0,1]),("https://nationalbank.kz/file/download/19298","catalog",[159,160])]
+          for url,tag,pages in sources:
+              try:
+                  response=requests.get(url,timeout=25)
+                  response.raise_for_status()
+                  doc=fitz.open(stream=response.content,filetype="pdf")
+                  for n in pages:
+                      if n>=len(doc): continue
+                      page=doc[n]
+                      print(tag,n,page.get_text()[:400],flush=True)
+                      pix=page.get_pixmap(matrix=fitz.Matrix(1.4,1.4),alpha=False)
+                      pix.save(root/f"boxing-{tag}-page-{n}.png")
+                      for j,im in enumerate(page.get_images(full=True)):
+                          xref=im[0]
+                          if im[2]<90 or im[3]<90: continue
+                          pix=fitz.Pixmap(doc,xref)
+                          if pix.colorspace is None: continue
+                          if pix.n>4 or pix.colorspace.n==4: pix=fitz.Pixmap(fitz.csRGB,pix)
+                          pix.save(root/f"boxing-{tag}-{n}-{j}.png")
+                  if tag=="press": break
+              except Exception as e: print(tag,repr(e),flush=True)
           PY
       - name: Publish verified originals
         run: |
