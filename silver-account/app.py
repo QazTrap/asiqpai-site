@@ -37,6 +37,7 @@ def init():
           created INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS attempts(key TEXT PRIMARY KEY, count INTEGER NOT NULL, reset INTEGER NOT NULL);
         CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), expires INTEGER NOT NULL);
+        CREATE TABLE IF NOT EXISTS user_avatars(user_id INTEGER PRIMARY KEY REFERENCES users(id), key TEXT UNIQUE NOT NULL, data BLOB NOT NULL);
         """)
 init()
 
@@ -49,7 +50,12 @@ def digest(t):return hashlib.sha256(t.encode()).hexdigest()
 def current(c):
     token=session.get("token")
     if not isinstance(token,str):return None
-    return c.execute("SELECT u.id,u.login,u.display_name,u.city FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token=? AND s.expires>?",(digest(token),int(time.time()))).fetchone()
+    return c.execute("SELECT u.id,u.login,u.display_name,u.city,'/avatar/'||v.key AS avatar FROM sessions s JOIN users u ON u.id=s.user_id LEFT JOIN user_avatars v ON v.user_id=u.id WHERE s.token=? AND s.expires>?",(digest(token),int(time.time()))).fetchone()
+def founder(uid):
+    return str(uid)==os.environ.get("SILVER_FOUNDER_ID","")
+def public_user(c,uid):
+    u=c.execute("SELECT u.id,u.display_name,'/avatar/'||v.key AS avatar FROM users u LEFT JOIN user_avatars v ON v.user_id=u.id WHERE u.id=?",(uid,)).fetchone()
+    return {**dict(u),"founder":founder(uid)} if u else None
 def limit(c,key,maxcount,window):
     now=int(time.time());c.execute("DELETE FROM attempts WHERE reset<=?",(now,))
     c.execute("INSERT INTO attempts(key,count,reset) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1",(key,now+window))
@@ -128,6 +134,36 @@ def profile():
         c.execute("UPDATE users SET display_name=?,city=? WHERE id=?",(name,city,u["id"]))
     return jsonify(ok=True)
 
+@app.get("/avatar/<key>")
+def avatar_photo(key):
+    from flask import Response
+    if not re.fullmatch(r"[a-f0-9]{40}",key):return err("Фото не найдено.",404)
+    with db() as c:p=c.execute("SELECT data FROM user_avatars WHERE key=?",(key,)).fetchone()
+    return Response(p[0],mimetype="image/jpeg") if p else err("Фото не найдено.",404)
+@app.get("/api/public-profile/<int:uid>")
+def public_profile(uid):
+    with db() as c:u=public_user(c,uid)
+    return jsonify(user=u) if u else err("Профиль не найден.",404)
+@app.put("/api/avatar")
+def update_avatar():
+    d=body()
+    with db() as c:
+        u=current(c)
+        if not u:return err("Войдите в аккаунт.",401)
+        if not limit(c,"avatar:"+str(u["id"]),20,3600):return err("Слишком много изменений. Попробуйте позже.",429)
+        if d.get("remove") is True:
+            c.execute("DELETE FROM user_avatars WHERE user_id=?",(u["id"],))
+        else:
+            try:
+                raw=photo_bytes(d.get("photo"))
+                with Image.open(BytesIO(raw)) as im:
+                    out=BytesIO()
+                    ImageOps.fit(im,(320,320),method=Image.Resampling.LANCZOS).save(out,"JPEG",quality=85)
+                    data=out.getvalue()
+            except (ValueError,OSError):return err("Не удалось прочитать фотографию.")
+            c.execute("INSERT INTO user_avatars(user_id,key,data) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET key=excluded.key,data=excluded.data",(u["id"],secrets.token_hex(20),data))
+        return jsonify(ok=True,user=public_user(c,u["id"]))
+
 # SILVER LIVE: persistent chat and atomic bidding, no commission or payments.
 with db() as c:
     c.executescript("""
@@ -167,7 +203,7 @@ def store_photo(c,b):
 def auction_view(c,a,now):
     b=c.execute("SELECT b.amount,b.bidder,u.display_name FROM live_bids b JOIN users u ON u.id=b.bidder WHERE auction=? ORDER BY b.id DESC LIMIT 1",(a["id"],)).fetchone()
     count=c.execute("SELECT count(*) FROM live_bids WHERE auction=?",(a["id"],)).fetchone()[0]
-    return {"id":a["id"],"owner":a["owner"],"title":a["title"],"description":a["description"],
+    return {"id":a["id"],"owner":a["owner"],"seller":public_user(c,a["owner"]),"title":a["title"],"description":a["description"],
         "front":"/live/photo/"+a["front"],"back":"/live/photo/"+a["back"],"price":b["amount"] if b else a["start_price"],
         "next":b["amount"]+a["step"] if b else a["start_price"],"step":a["step"],"ends":a["ends"],
         "closed":now>=a["ends"],"count":count,"leader":b["display_name"] if b else None}
@@ -188,11 +224,11 @@ def live_feed():
     now=int(time.time())
     with db() as c:
         u=current(c)
-        rows=c.execute("SELECT m.*,u.display_name FROM live_messages m JOIN users u ON u.id=m.author ORDER BY m.id DESC LIMIT 60").fetchall()
+        rows=c.execute("SELECT m.*,u.display_name,'/avatar/'||v.key AS avatar FROM live_messages m JOIN users u ON u.id=m.author LEFT JOIN user_avatars v ON v.user_id=u.id ORDER BY m.id DESC LIMIT 60").fetchall()
         items=[]
         for m in reversed(rows):
             a=c.execute("SELECT * FROM live_auctions WHERE id=?",(m["auction"],)).fetchone() if m["auction"] else None
-            items.append({"id":m["id"],"author":m["display_name"],"text":m["text"],"created":m["created"],
+            items.append({"id":m["id"],"author":m["display_name"],"author_id":m["author"],"avatar":m["avatar"],"founder":founder(m["author"]),"text":m["text"],"created":m["created"],
                 "photo":"/live/photo/"+m["photo"] if m["photo"] else None,"auction":auction_view(c,a,now) if a else None})
         active=[auction_view(c,a,now) for a in c.execute("SELECT * FROM live_auctions WHERE ends>? ORDER BY ends LIMIT 30",(now,))]
     return jsonify(messages=items,active=active,now=now,user=dict(u) if u else None)
