@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - data/silver-catalog.json
       - scripts/recover_rectangular_photos.py
       - .github/workflows/recover-rectangular-photos.yml
 permissions:
