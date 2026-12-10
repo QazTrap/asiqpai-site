@@ -26,9 +26,25 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install requests==2.32.5 Pillow==11.3.0
       - run: python scripts/recover_rectangular_photos.py
+      - name: Save official Boxing reverse for visual review
+        run: |
+          python - <<'PY'
+          import io, requests
+          from PIL import Image
+          from pathlib import Path
+          url = "https://nationalbank.kz/image/resize/400/600/coins/iNg6CbAcjTpksVgDvF29elVIOORRjJguSK2BZ2uA.jpg"
+          path = Path("data/coin-photos/boxing-2016-review.png")
+          if not path.exists():
+              response = requests.get(url, timeout=25)
+              response.raise_for_status()
+              im = Image.open(io.BytesIO(response.content))
+              im.load()
+              assert im.size == (400,600), im.size
+              im.convert("RGBA").save(path)
+          PY
       - name: Publish verified originals
         run: |
-          if git diff --quiet -- data/coin-photos/manifest-v5.json; then exit 0; fi
+          if [ -z "$(git status --porcelain -- data/coin-photos)" ]; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/coin-photos
