@@ -51,3 +51,36 @@ dialog{background:var(--lg-surface),#172330e8;border-radius:25px}
 dialog::backdrop{background:#071019a8;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 @media(max-width:720px){.left,.right,.chat,.lot,.mobile-tabs{backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:17px;background-color:#1b293888}.mobile-tabs{border-radius:15px}}
 @media(prefers-reduced-transparency:reduce){header,.left,.right,.chat,.lot,dialog,.mobile-tabs{background-color:#202b37;backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+
+/* ASIQ SILVER — Pearl White glass v3 */
+:root{color-scheme:light;--bg:#f5f7fa;--panel:#fff;--ink:#19232e;--muted:#566473;--line:#d6dee7;--silver:#dce4ed;--lg-surface:linear-gradient(145deg,#ffffffed,#ffffffb8 52%,#edf2f9bd);--lg-control:linear-gradient(155deg,#fff,#f3f6fa 50%,#e5ebf3);--lg-rim:#cbd5e1;--lg-shadow:0 8px 25px #283b5210,inset 0 1px 0 #fff;--lg-primary:linear-gradient(155deg,#f4f8fd,#dce5ef 65%,#cdd9e6);--lg-focus:#4276a1;--lg-green:linear-gradient(155deg,#a6f2cb,#51d89a 45%,#28bd7c);color:var(--ink);background:#f5f7fa}
+html{background:#f5f7fa}
+body{color:var(--ink);background:linear-gradient(150deg,#fafbfd,#eef3f8 65%,#f9fafc)}
+small,.muted,.sub{color:var(--muted)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--lg-focus);outline-offset:3px}
+input[type=checkbox],input[type=radio]{accent-color:#188455}
+select option{background:#fff;color:#19232e}
+table{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:var(--lg-shadow)}
+thead th{background:#eaf0f6;color:#24384b}
+th,td{border-color:var(--line)}
+
+body{background-attachment:fixed}
+header{background:linear-gradient(150deg,#ffffffdc,#edf3f9e6);border-color:var(--line);box-shadow:0 5px 18px #324b6412,inset 0 1px 0 #fff}
+button,.primary,.guest-login,.attach{background:var(--lg-control);border-color:var(--lg-rim);color:#263647;box-shadow:0 3px 9px #40566f0d,inset 0 1px 0 #fff}
+.primary{background:var(--lg-primary);border-color:#b9c9d9;color:#172a40}
+input:not([type=checkbox]):not([type=radio]),textarea,select,.password-wrap{background:#fff;border-color:#cbd6e2;color:#19232e;box-shadow:inset 0 1px 3px #536c8610}
+.join,#submit{background:var(--lg-green);border-color:#30a66f;color:#07351f}
+@media(hover:hover){button:not(:disabled):hover,.primary:hover,.guest-login:hover{border-color:#92a8bd;box-shadow:0 5px 13px #304b6618,inset 0 1px 0 #fff}}
+
+.left,.right,.chat,.lot,dialog,.mobile-tabs{background:var(--lg-surface),#fff;border-color:var(--lg-rim);box-shadow:var(--lg-shadow)}
+.left a.selected,.mobile-tabs button[aria-pressed=true]{background:linear-gradient(145deg,#e2eaf4,#cfddeb);color:#18334d;border-color:#a9bbce}
+.avatar{background:var(--lg-control);border-color:var(--lg-rim);color:#31475b}
+.brand span,.guest-login,.welcome,.report{color:#526273}
+.welcome-mark{color:#137342}.timer{color:#3b704f}#notice{color:#963c20}
+.chat-head,#guest,#composer{border-color:var(--line)}
+.photos img{background:#fff}
+.report{border:0;box-shadow:none;background:transparent}
+dialog{background:#fff}dialog::backdrop{background:#253b5350}
+@media(max-width:720px){.left,.right,.chat,.lot,.mobile-tabs{background-color:#fff}}
+@media(prefers-reduced-transparency:reduce){header,.left,.right,.chat,.lot,dialog,.mobile-tabs{background-color:#fff}}
