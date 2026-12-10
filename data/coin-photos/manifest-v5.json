@@ -16,12 +16,16 @@
     "transparent": true
   },
   "https://nationalbank.kz/image/resize/250/250/coins/wxh8RDbiRBR3ASo94qHB3dVMl6f78nMwFl5eUWie.png": {
-    "file": "a6987959320f0ebd0696f4e5.png",
-    "transparent": true
+    "file": "cabf7f9dd6b72a354536bdc2.png",
+    "transparent": true,
+    "fullFrame": true,
+    "source": "https://nationalbank.kz/image/resize/467/600/coins/wxh8RDbiRBR3ASo94qHB3dVMl6f78nMwFl5eUWie.png"
   },
   "https://nationalbank.kz/image/resize/250/250/coins/e7wYVTh9kHXoKsdb3Vdbv42H3Z0aJ25WclA81cGg.png": {
-    "file": "edac146bc25f01b4bf0a60fb.png",
-    "transparent": true
+    "file": "03882ac1c3e45fccd718fa70.png",
+    "transparent": true,
+    "fullFrame": true,
+    "source": "https://nationalbank.kz/image/resize/467/600/coins/e7wYVTh9kHXoKsdb3Vdbv42H3Z0aJ25WclA81cGg.png"
   },
   "https://nationalbank.kz/image/resize/250/250/coins/EiygZ43JMIx1py1iGZJvowqvFJmzvyA1fJlT2fVX.png": {
     "file": "e9a70c5b48b465f66e88b7e2.png",
@@ -40,12 +44,16 @@
     "transparent": true
   },
   "https://nationalbank.kz/image/resize/250/250/coins/QKUhplWJN6j4M095IPnxBbVzDZVD7OCrJaXlFdIY.png": {
-    "file": "130ef819e66f7fd46e98a058.png",
-    "transparent": true
+    "file": "994e655d6f36c01ba23707d1.png",
+    "transparent": true,
+    "fullFrame": true,
+    "source": "https://nationalbank.kz/image/resize/600/400/coins/QKUhplWJN6j4M095IPnxBbVzDZVD7OCrJaXlFdIY.png"
   },
   "https://nationalbank.kz/image/resize/250/250/coins/qHIpxg2Zca5Ug8IUBK9r5jp7IOSzl52JB7Z8CYG6.png": {
-    "file": "7e3e7e8edcd9975878267954.png",
-    "transparent": false
+    "file": "b5f2a7002e0e67e0df24f12c.png",
+    "transparent": true,
+    "fullFrame": true,
+    "source": "https://nationalbank.kz/image/resize/600/400/coins/qHIpxg2Zca5Ug8IUBK9r5jp7IOSzl52JB7Z8CYG6.png"
   },
   "https://nationalbank.kz/image/resize/250/250/coins/ziU7mQArjgzdhrzGGCzPrFMoWf6SECW2Wc6U2C0q.png": {
     "file": "3ed958734c228563b0809f5b.png",
@@ -192,12 +200,16 @@
     "transparent": true
   },
   "https://nationalbank.kz/image/resize/250/250/coins/okDl3vUJP0WP14qoAqei9MXtYPTjM5RNZ4fVrd21.png": {
-    "file": "d80a9ad31538a7cf0813cb16.png",
-    "transparent": true
+    "file": "bdb86cd632c8fbeab2f91637.png",
+    "transparent": true,
+    "fullFrame": true,
+    "source": "https://nationalbank.kz/image/resize/600/400/coins/okDl3vUJP0WP14qoAqei9MXtYPTjM5RNZ4fVrd21.png"
   },
   "https://nationalbank.kz/image/resize/250/250/coins/d1aAcaFhvec0w6A2UOLPUW7E0bRnDhgjo74EvDKy.png": {
-    "file": "55301c52f628a8fa12ed7497.png",
-    "transparent": false
+    "file": "a005e0e2ba856e3226873c46.png",
+    "transparent": true,
+    "fullFrame": true,
+    "source": "https://nationalbank.kz/image/resize/600/400/coins/d1aAcaFhvec0w6A2UOLPUW7E0bRnDhgjo74EvDKy.png"
   },
   "https://nationalbank.kz/image/resize/250/250/coins/w4SgzU6IKIwxMDLnwFb8vTAwQGZry1mSlhG02wMa.png": {
     "file": "836318ea3bf4f7ff263d79ee.png",
