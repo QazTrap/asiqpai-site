@@ -1,0 +1,32 @@
+name: Recover rectangular coin photos
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/recover_rectangular_photos.py
+      - .github/workflows/recover-rectangular-photos.yml
+permissions:
+  contents: write
+concurrency:
+  group: rectangular-coin-photos
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 Pillow==11.3.0
+      - run: python scripts/recover_rectangular_photos.py
+      - name: Publish verified originals
+        run: |
+          if git diff --quiet -- data/coin-photos/manifest-v5.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/coin-photos
+          git commit -m "Save full-frame rectangular coin images"
+          git push origin HEAD:main
