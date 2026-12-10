@@ -1,2 +1,37 @@
 :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#15171b;color:#e9edf2}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header{display:flex;justify-content:space-between;padding:20px max(20px,calc((100% - 950px)/2));border-bottom:1px solid #343942}a{color:inherit;text-decoration:none}main{max-width:560px;margin:40px auto;padding:0 18px}section{background:#20242b;border:1px solid #373e48;border-radius:14px;padding:24px}label{display:grid;gap:7px;margin:14px 0}input,button{font:inherit;border:1px solid #505965;border-radius:8px;padding:12px;background:#191c21;color:inherit}button{cursor:pointer;background:#303946}button:disabled{opacity:.5}form>button{width:100%;margin:8px 0}.tabs{display:flex;gap:10px}.tabs button{flex:1}#status{min-height:1.5em;color:#d6dce4}#hint{font-size:14px;color:#b7bec8}
 .password-wrap{display:flex;align-items:center;border:1px solid #505965;border-radius:8px;background:#191c21}.password-wrap input{border:0;flex:1;min-width:0;background:transparent}.eye{display:grid;place-items:center;min-width:46px;min-height:46px;border:0;background:transparent;color:#bac4ce;padding:10px}.eye svg{width:23px;height:23px}.eye[aria-pressed=true]{color:#52d99a}.remember{display:flex;align-items:center;gap:12px;cursor:pointer}.remember input{width:20px;height:20px;flex:none;accent-color:#2acb80}.remember small{display:block;color:#b7bec8;font-size:12px}#submit{background:#2acb80;color:#081e13;font-weight:700;border-color:#50df9b;min-height:48px}input,button{font-size:16px}button:focus-visible,input:focus-visible{outline:2px solid #83dcb0;outline-offset:3px}@media(max-width:480px){main{margin:24px auto;padding:0 12px}section{padding:18px}header{padding:16px 12px}}
+
+
+/* ASIQ SILVER — Liquid Glass system v2 */
+:root{
+ --lg-surface:linear-gradient(145deg,rgba(218,232,255,.13),rgba(159,182,208,.045) 46%,rgba(119,146,173,.075) 100%);
+ --lg-control:linear-gradient(155deg,rgba(229,239,255,.18),rgba(172,193,218,.065) 52%,rgba(142,166,195,.11));
+ --lg-rim:#d4e6ff38;--lg-radius:22px;--lg-shadow:0 12px 30px #0003,inset 0 1px 0 #f4f8ff38,inset 1px 0 0 #d5e6ff12,inset 0 -1px 0 #c0d5ef12;
+ --lg-focus:#e0edff;--lg-green:linear-gradient(145deg,#9bf7cd,#46d894 42%,#22b878);
+ --lg-primary:linear-gradient(145deg,#f4f8ff,#c3d2e4 54%,#aabacc);
+}
+button,input,textarea,select{font-family:inherit}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--lg-focus);outline-offset:3px}
+button:where(:not(:disabled)){touch-action:manipulation}
+input[type=checkbox],input[type=radio]{accent-color:#36d58f}
+select option{color:#edf3fb;background:#202a35}
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--lg-rim);border-radius:16px;background:var(--lg-surface),#17212b7a;box-shadow:var(--lg-shadow);overflow:hidden}
+th,td{padding:11px 13px;border-bottom:1px solid #d4e6ff18;text-align:start}
+thead th{background:#d4e6ff12;color:#eff5ff}tbody tr:last-child td{border-bottom:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+html{min-height:100%;background:#111820}body{min-height:100vh;background:radial-gradient(ellipse at 82% 3%,#50698255,transparent 56%),radial-gradient(ellipse at 6% 90%,#315b6945,transparent 52%),linear-gradient(145deg,#111820,#202c39 55%,#101820);background-attachment:fixed}
+header{background:var(--lg-surface),#14202c9c;border-color:var(--lg-rim);box-shadow:0 7px 24px #0003,inset 0 1px 0 #fff2;backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%)}
+button,.primary,.guest-login,.attach{border:1px solid var(--lg-rim);background:var(--lg-control);border-radius:14px;box-shadow:0 4px 12px #0002,inset 0 1px 0 #f2f7ff36;color:#eff5fc}
+input:not([type=checkbox]):not([type=radio]),textarea,select,.password-wrap{background:linear-gradient(145deg,#b6d1ef12,#101a2488);border:1px solid #d4e6ff38;border-radius:14px;box-shadow:inset 0 1px 4px #0002;color:#eff5fc}
+.primary{background:var(--lg-primary);border-color:#f3f8ff91;color:#101a26}
+.join,#submit{background:var(--lg-green);border-color:#a2f9d188;color:#09271b;box-shadow:0 6px 18px #0003,inset 0 1px 0 #e7fff799}
+@media(hover:hover){button:not(:disabled):hover,.primary:hover,.guest-login:hover{border-color:#e2efff85;box-shadow:0 5px 18px #0003,inset 0 1px 0 #fff5}}
+@media(max-width:720px){header{backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}}
+
+section{background:var(--lg-surface),#17212b83;border:1px solid var(--lg-rim);border-radius:24px;box-shadow:var(--lg-shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.tabs{padding:5px;border:1px solid #d4e6ff25;border-radius:17px;background:#111b2550}.tabs button{border-radius:12px}
+.password-wrap input:not([type=checkbox]):not([type=radio]){border:0;background:transparent;box-shadow:none}.eye{background:transparent;border:0;box-shadow:none;color:#c5d2e0}.eye[aria-pressed=true]{color:#63f0ae}
+@media(max-width:720px){section{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){header,section{background-color:#202b37;backdrop-filter:none;-webkit-backdrop-filter:none}}
