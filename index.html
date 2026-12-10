@@ -268,10 +268,13 @@ const coinPhotos={"Айналайын":["https://api-kazcoins.nationalbank.kz/me
 let photoManifest={};
 const displayPhotoBase="https://raw.githubusercontent.com/QazTrap/asiqpai-site/main/data/coin-photos/";
 /* Use the stored official photographs unchanged. No canvas cutting or contour estimation. */
+const verifiedBoxingPhotos=Object.freeze({"https://nationalbank.kz/image/resize/250/250/coins/mCdbhd46pC4uPlyiqK0O5Re8gCL5AnbeHflrQT6G.jpeg":"0129bbc9fe8a53aaeb9e5ace.png","https://nationalbank.kz/image/resize/250/250/coins/iNg6CbAcjTpksVgDvF29elVIOORRjJguSK2BZ2uA.jpg":"21a16c7c911b90b97b78c1ad.png"});
+const verifiedBoxingBase="https://raw.githubusercontent.com/QazTrap/asiqpai-site/a835749946194b273ace891b68d13c7edd44cc25/data/coin-photos/";
 function assignCoinPhoto(img,original,record,onFailure){
  const generation=(img._photoGeneration||0)+1;img._photoGeneration=generation;img.onload=null;img.onerror=null;img.removeAttribute("crossorigin");img.classList.remove("coin-cutout","coin-original");
  const cached=!!record&&/^[a-f0-9]{24}\.png$/.test(record.file);
- const sources=cached?[{url:"/data/coin-photos/"+record.file,transparent:record.transparent===true},{url:displayPhotoBase+record.file,transparent:record.transparent===true},{url:original,transparent:false}]:[{url:original,transparent:false}];
+ const verified=verifiedBoxingPhotos[original];
+ const sources=verified?[{url:"/data/coin-photos/"+verified,transparent:false},{url:verifiedBoxingBase+verified,transparent:false}]:cached?[{url:"/data/coin-photos/"+record.file,transparent:record.transparent===true},{url:displayPhotoBase+record.file,transparent:record.transparent===true},{url:original,transparent:false}]:[{url:original,transparent:false}];
  let pos=0;
  function next(){
   if(img._photoGeneration!==generation)return;
