@@ -1106,8 +1106,10 @@
     "source": "https://nationalbank.kz/image/resize/400/600/coins/mCdbhd46pC4uPlyiqK0O5Re8gCL5AnbeHflrQT6G.jpeg"
   },
   "https://nationalbank.kz/image/resize/250/250/coins/iNg6CbAcjTpksVgDvF29elVIOORRjJguSK2BZ2uA.jpg": {
-    "file": "05f6104cda140f2fe631b3d0.png",
-    "transparent": false
+    "file": "21a16c7c911b90b97b78c1ad.png",
+    "transparent": false,
+    "fullFrame": true,
+    "source": "https://nationalbank.kz/file/download/24479#page=1"
   },
   "https://nationalbank.kz/image/resize/250/250/coins/x4FpMnnXb5SAaku8tcZQlNHl1bMGmSfDOpi3QEEI.jpeg": {
     "file": "2adb143dc2da0434b306a1ac.png",
