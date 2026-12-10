@@ -208,25 +208,32 @@ const displayPhotoBase="https://raw.githubusercontent.com/QazTrap/asiqpai-site/m
 const cleanPhotoCache=new Map();
 function outerWhiteMask(d,w,h){
  const n=w*h;if(w<30||h<30||n>1500000)return null;
- const white=i=>{const j=i*4,r=d[j],g=d[j+1],b=d[j+2];return d[j+3]<=8||(Math.min(r,g,b)>=246&&Math.max(r,g,b)-Math.min(r,g,b)<=9)};
- if([0,w-1,(h-1)*w,n-1].filter(white).length<3)return null;
- let border=0,bright=0;for(let x=0;x<w;x++){border+=2;bright+=Number(white(x))+Number(white((h-1)*w+x))}for(let y=1;y<h-1;y++){border+=2;bright+=Number(white(y*w))+Number(white(y*w+w-1))}
- if(bright/border<.72)return null;
+ const neutral=i=>{const j=i*4;return Math.max(d[j],d[j+1],d[j+2])-Math.min(d[j],d[j+1],d[j+2])<=14};
+ const light=i=>{const j=i*4;return Math.min(d[j],d[j+1],d[j+2])};
+ const corners=[0,w-1,(h-1)*w,n-1],samples=corners.filter(i=>d[i*4+3]<=8||neutral(i)&&light(i)>=232);
+ if(samples.length<2)return null;
+ const threshold=Math.max(230,Math.min(246,...samples.map(i=>d[i*4+3]<=8?255:light(i)-8)));
+ const white=i=>d[i*4+3]<=8||(neutral(i)&&light(i)>=threshold);
  const seen=new Uint8Array(n),queue=new Int32Array(n);let head=0,tail=0;
  function push(i){if(!seen[i]&&white(i)){seen[i]=1;queue[tail++]=i}}
  for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=1;y<h-1;y++){push(y*w);push(y*w+w-1)}
  while(head<tail){const i=queue[head++],x=i%w;if(x>0)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i<n-w)push(i+w)}
- let removed=0,fg=0,minX=w,minY=h,maxX=-1,maxY=-1;
- for(let i=0;i<n;i++){if(seen[i]){if(d[i*4+3]>8)removed++;continue}if(d[i*4+3]<=8)continue;const x=i%w,y=(i/w)|0;fg++;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}
- if(removed/n<.025||tail/n>.70||fg/n<.22||maxX-minX+1<w*.52||maxY-minY+1<h*.52)return null;
- // A coin touching the frame can have inseparable bright edges: preserve the original.
- if(minX===0||minY===0||maxX===w-1||maxY===h-1)return null;
- const checked=new Uint8Array(n);let largest=0;
- for(let seed=0;seed<n;seed++){if(seen[seed]||checked[seed]||d[seed*4+3]<=8)continue;let a=0,b=0;checked[seed]=1;queue[b++]=seed;
- while(a<b){const i=queue[a++],x=i%w,y=(i/w)|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<0||xx>=w||yy<0||yy>=h)continue;const j=yy*w+xx;if(seen[j]||checked[j]||d[j*4+3]<=8)continue;checked[j]=1;queue[b++]=j}}
- largest=Math.max(largest,b)}
- if(largest<fg*.97)return null;
- return seen;
+ // Fit a convex envelope to the actual strong foreground, not a fixed circle.
+ // Protect light metal and design details inside that envelope, even when the coin touches the frame.
+ const pts=[];let fg=0,minX=w,minY=h,maxX=-1,maxY=-1;
+ for(let y=0;y<h;y++){let lo=w,hi=-1;for(let x=0;x<w;x++){const i=y*w+x;if(seen[i]||d[i*4+3]<=8||white(i))continue;fg++;lo=Math.min(lo,x);hi=Math.max(hi,x)}
+ if(hi>=0){pts.push([lo,y],[hi,y]);minX=Math.min(minX,lo);maxX=Math.max(maxX,hi);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}}
+ if(fg/n<.15||maxX-minX+1<w*.48||maxY-minY+1<h*.48||pts.length<6)return null;
+ pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+ const half=arr=>{const hull=[];for(const p of arr){while(hull.length>1&&cross(hull[hull.length-2],hull[hull.length-1],p)<=0)hull.pop();hull.push(p)}return hull};
+ const lower=half(pts),upper=half(pts.slice().reverse()),hull=lower.slice(0,-1).concat(upper.slice(0,-1));
+ if(hull.length<3)return null;
+ let removed=0;const mask=new Uint8Array(n);
+ for(let y=0;y<h;y++){let left=Infinity,right=-Infinity;for(let j=0;j<hull.length;j++){const a=hull[j],b=hull[(j+1)%hull.length];if(y<Math.min(a[1],b[1])||y>Math.max(a[1],b[1]))continue;if(a[1]===b[1]){left=Math.min(left,a[0],b[0]);right=Math.max(right,a[0],b[0]);continue}const x=a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]);left=Math.min(left,x);right=Math.max(right,x)}
+ for(let x=0;x<w;x++){const i=y*w+x;if(!seen[i]||d[i*4+3]<=8)continue;if(x>=left&&x<=right)continue;mask[i]=1;removed++}}
+ if(removed/n<.004||removed/n>.72)return null;
+ return mask;
 }
 function cleanCoinPhoto(img){
  const w=img.naturalWidth,h=img.naturalHeight;if(!w||!h||w*h>1500000)return null;
