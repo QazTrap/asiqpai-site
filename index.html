@@ -256,7 +256,7 @@ main.wrap{position:relative;max-width:1400px;padding-inline:28px}
 .hero.hero-compact h1::after{content:"";display:block;width:86px;height:3px;background:var(--heritage-gold);margin-top:18px;border-radius:3px}
 .hero.hero-compact .hero-art{position:absolute;display:none;pointer-events:none;z-index:-1}
 .hero-art::before{content:"";position:absolute;inset:0;background:var(--heritage-mountains) center top/cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 30%),linear-gradient(0deg,transparent,#000 12%);mask-composite:intersect;opacity:.8}
-.hero-art::after{content:"";position:absolute;inset:0;background:var(--heritage-asset) center center/auto 96% no-repeat;mix-blend-mode:multiply;mask-image:linear-gradient(0deg,transparent,#000 5%,#000 100%);filter:none}
+.hero-art::after{content:"";position:absolute;inset:0;background:var(--heritage-cutout,none) center center/auto 96% no-repeat;mix-blend-mode:normal;mask-image:linear-gradient(0deg,transparent,#000 5%,#000 100%);filter:none}
 .hero.hero-compact:not([hidden]) .hero-art{display:block}
 .top .wrap{max-width:1400px}
 #metal-rates{margin-top:0}
@@ -516,4 +516,51 @@ history[k]={value:(end.price/base.price-1)*100,at:end.at};
 }
 async function refreshHistory(force=false){if(inflight||Date.now()-lastFetch<(force?120000:15*60000))return;lastFetch=Date.now();inflight=true;try{await Promise.allSettled(symbols.map(fetchHistory));try{localStorage.setItem(cacheKey,JSON.stringify(history))}catch{}collect()}finally{inflight=false}}
 collect();refreshHistory();setInterval(()=>{if(!document.hidden){collect();refreshHistory()}},60000);by("metal-refresh").addEventListener("click",()=>{refreshHistory(true);setTimeout(collect,1200);setTimeout(collect,11000)});document.addEventListener("visibilitychange",()=>{if(!document.hidden){collect();refreshHistory()}});
-})();</script></body></html>
+})();</script><script id="heritage-transparent-art">
+(()=>{ 
+  const art=document.querySelector(".hero-art");
+  if(!art)return;
+  const source=getComputedStyle(document.documentElement).getPropertyValue("--heritage-asset").trim();
+  const data=source.match(/data:image\/webp;base64,[A-Za-z0-9+/=]+/);
+  if(!data)return;
+  const img=new Image();
+  img.onload=()=>{
+    try{
+      const w=img.naturalWidth,h=img.naturalHeight,n=w*h;
+      const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext("2d",{willReadFrequently:true});
+      if(!ctx)return;
+      ctx.drawImage(img,0,0);
+      const pixels=ctx.getImageData(0,0,w,h),d=pixels.data;
+      const candidate=new Uint8Array(n),seen=new Uint8Array(n),mins=new Uint8Array(n),queue=new Int32Array(n);
+      for(let p=0;p<n;p++){
+        const i=p*4,mn=Math.min(d[i],d[i+1],d[i+2]),mx=Math.max(d[i],d[i+1],d[i+2]);
+        mins[p]=mn;candidate[p]=mn>=180&&mx-mn<=48?1:0;
+      }
+      for(let p=0;p<n;p++){
+        if(!candidate[p]||seen[p])continue;
+        let head=0,tail=1,sum=0,edge=false;queue[0]=p;seen[p]=1;
+        while(head<tail){
+          const k=queue[head++],x=k%w,y=Math.floor(k/w);
+          sum+=mins[k];if(x===0||x===w-1||y===0||y===h-1)edge=true;
+          for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+            if(!dx&&!dy)continue;
+            const xx=x+dx,yy=y+dy;if(xx<0||xx>=w||yy<0||yy>=h)continue;
+            const q=yy*w+xx;if(candidate[q]&&!seen[q]){seen[q]=1;queue[tail++]=q;}
+          }
+        }
+        if(!edge&&!(tail>=20&&sum/tail>=226))continue;
+        for(let j=0;j<tail;j++){
+          const k=queue[j],i=k*4,a=Math.max(0,Math.min(1,(244-mins[k])/64));
+          if(a===0){d[i]=d[i+1]=d[i+2]=d[i+3]=0;continue;}
+          for(let c=0;c<3;c++)d[i+c]=Math.max(0,Math.min(255,(d[i+c]-255*(1-a))/a));
+          d[i+3]=Math.round(a*255);
+        }
+      }
+      ctx.putImageData(pixels,0,0);
+      art.style.setProperty("--heritage-cutout",'url("'+canvas.toDataURL("image/png")+'")');
+    }catch(e){console.warn("Heritage artwork transparency unavailable",e);}
+  };
+  img.src=data[0];
+})();
+</script></body></html>
