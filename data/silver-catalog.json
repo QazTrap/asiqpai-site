@@ -10,7 +10,10 @@
       "mintage": 100,
       "metal": "Ag 925",
       "quality": "proof",
-      "photos": [],
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/PrAUjyeuWHzsuNFiYSnMARD3cbId1hp7ZhLXJiN0.jpg",
+        "https://nationalbank.kz/image/resize/250/250/coins/A5TVbYGeuOD8VB1NesIKFi8sOXe8BQwPPVkXtUg6.jpg"
+      ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=1"
     },
     {
@@ -22,7 +25,10 @@
       "mintage": 1000,
       "metal": "Ag 925",
       "quality": "proof",
-      "photos": [],
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/AaXAiriUS50tHlW3nBUlVDGNYh8PqdmAQ4fXOJL6.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/H0p36H60ge1S4GsJwj1qGJPQnP4yr6r1sQuCVMXB.png"
+      ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=1"
     },
     {
@@ -2531,21 +2537,6 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
-      "name": "ДЛИННОИГЛЫЙ ЕЖ",
-      "date": "2013-06-07",
-      "face": 500,
-      "weight": 31.1,
-      "diam": "38.61 мм",
-      "mintage": 5000,
-      "metal": "Ag 925",
-      "quality": "proof",
-      "photos": [
-        "https://nationalbank.kz/image/resize/250/250/coins/tTTdvrpf5aDdSRTCBebOLWlWua3cfrHr7rUmiCUx.jpeg",
-        "https://nationalbank.kz/image/resize/250/250/coins/tARIKk9TxQajQwEGyujJyveluT5V1gCKVuLoqxKm.jpg"
-      ],
-      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
-    },
-    {
       "name": "10 ЛЕТ СЪЕЗДУ ЛИДЕРОВ МИРОВЫХ И ТРАДИЦИОННЫХ РЕЛИГИЙ",
       "date": "2013-07-03",
       "face": 500,
@@ -2557,6 +2548,21 @@
       "photos": [
         "https://nationalbank.kz/image/resize/250/250/coins/tf0yiFhlEG6fimJDNxEBuCC64E6uvgyHFjiJTFud.jpeg",
         "https://nationalbank.kz/image/resize/250/250/coins/DLRpSsZxj3qSVHPmBQMDuROCWzbF1PpU5b2OEn3J.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
+    },
+    {
+      "name": "ДЛИННОИГЛЫЙ ЕЖ",
+      "date": "2013-06-07",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/tTTdvrpf5aDdSRTCBebOLWlWua3cfrHr7rUmiCUx.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/tARIKk9TxQajQwEGyujJyveluT5V1gCKVuLoqxKm.jpg"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
@@ -4738,5 +4744,5 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
     }
   ],
-  "updatedAt": "2026-12-10T05:20:00+00:00"
+  "updatedAt": "2026-12-10T05:21:02.245936+00:00"
 }
