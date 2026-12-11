@@ -8,6 +8,8 @@ from urllib.parse import urljoin,urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from sync_silver_catalog import currency_archive, merge as merge_verified
+
 BASE="https://nationalbank.kz/ru/catalog/categories/detail/22"
 OUT=Path("data/silver-catalog.json")
 session=requests.Session()
@@ -109,6 +111,10 @@ def main():
             break
         rows.extend(fresh);print("Page",page,"new",len(fresh),"photos",sum(bool(r["photos"]) for r in fresh),flush=True)
         time.sleep(1)
+    # Include verified historical currency coins before the no-loss checks.
+    archive = currency_archive(session)
+    added, repaired = merge_verified({"coins": rows}, archive, allow_historical=True)
+    print(f"Currency archive: {len(archive)} verified, {added} added, {repaired} photos filled")
     if any(re.search(r"^пресс[\s–—-]*релиз",row["name"],re.I) for row in rows):raise RuntimeError("Invalid coin name")
     if len(rows)<200:raise RuntimeError(f"Only {len(rows)} rows; refusing partial catalogue")
     if sum(len(r["photos"])==2 for r in rows)<len(rows)*.7:raise RuntimeError("Photo extraction incomplete; refusing to publish")

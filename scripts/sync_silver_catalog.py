@@ -5,14 +5,16 @@ import sys
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://nationalbank.kz"
 CATALOG = Path("data/silver-catalog.json")
-CATEGORIES = (22, 60)
+RECENT_CATEGORY = 22
+CURRENCY_SECTION = "/ru/catalog/categories/detail/60"
+MAX_ARCHIVE_PAGES = 25
 LABELS = {
     "дата выпуска в обращение": "date", "номинал": "face",
     "содержание металла": "metal", "вес": "weight",
@@ -111,7 +113,38 @@ def parse(html, url):
                             quality=fields["quality"], photos=images, source=url))
     return records
 
-def merge(data, incoming):
+def currency_archive(session):
+    """Walk the official currency section, including older verified silver issues."""
+    incoming = []
+    page, last_page = 1, 1
+    seen_pages = set()
+    while page <= last_page:
+        url = f"{BASE}{CURRENCY_SECTION}?page={page}"
+        response = session.get(url, timeout=30)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        dated = [t for t in soup.find_all("table")
+                 if "дата выпуска в обращение" in norm(t.get_text(" ", strip=True))]
+        fingerprint = tuple(clean(t.get_text(" ", strip=True)) for t in dated)
+        if not fingerprint or fingerprint in seen_pages:
+            raise RuntimeError(f"Currency archive page {page} is empty or repeated; catalogue preserved")
+        seen_pages.add(fingerprint)
+        for link in soup.find_all("a", href=True):
+            target = urlsplit(urljoin(url, link["href"]))
+            if target.scheme == "https" and target.netloc == "nationalbank.kz" and target.path == CURRENCY_SECTION:
+                for p in parse_qs(target.query).get("page", []):
+                    if p.isascii() and p.isdecimal():
+                        last_page = max(last_page, int(p))
+        if last_page > MAX_ARCHIVE_PAGES:
+            raise RuntimeError("Unexpected pagination in currency archive; catalogue preserved")
+        incoming.extend(parse(response.text, url))
+        page += 1
+    if not incoming:
+        raise RuntimeError("No verified silver coins parsed from currency archive")
+    return incoming
+
+
+def merge(data, incoming, *, allow_historical=False):
     existing = data["coins"]
     by_key = {key(x): x for x in existing}
     photo_urls = {u for x in existing for u in x.get("photos", [])}
@@ -127,7 +160,7 @@ def merge(data, incoming):
                 photo_urls.update(coin["photos"])
                 repaired += 1
             continue
-        if date.fromisoformat(coin["date"]) < cutoff or set(coin["photos"]) & photo_urls:
+        if (not allow_historical and date.fromisoformat(coin["date"]) < cutoff) or set(coin["photos"]) & photo_urls:
             continue
         existing.append(coin)
         by_key[k] = coin
@@ -155,7 +188,12 @@ def selftest():
     data = {"coins": [dict(rows[0], photos=[])]}
     assert merge(data, rows) == (0, 1)
     assert merge(data, rows) == (0, 0)
-    print("Parser and duplicate checks passed.")
+    old = dict(rows[0], name="Historical test coin", date="2003-10-01",
+               photos=[BASE + "/image/coins/old-a.png", BASE + "/image/coins/old-b.png"])
+    assert merge(data, [old]) == (0, 0)
+    assert merge(data, [old], allow_historical=True) == (1, 0)
+    assert merge(data, [old], allow_historical=True) == (0, 0)
+    print("Parser, age cutoff, archive backfill and duplicate checks passed.")
 
 def main():
     selftest()
@@ -167,17 +205,21 @@ def main():
     incoming = []
     session = requests.Session()
     session.headers.update({"User-Agent": "ASIQ-SILVER-Catalog-Sync/1.0"})
-    for category in CATEGORIES:
-        for page in (1, 2):
-            url = f"{BASE}/ru/catalog/categories/detail/{category}?page={page}"
-            response = session.get(url, timeout=30)
-            response.raise_for_status()
-            rows = parse(response.text, url)
-            if not rows:
-                raise RuntimeError(f"No verified silver records parsed from {url}; no changes saved")
-            incoming.extend(rows)
+    for page in (1, 2):
+        url = f"{BASE}/ru/catalog/categories/detail/{RECENT_CATEGORY}?page={page}"
+        response = session.get(url, timeout=30)
+        response.raise_for_status()
+        rows = parse(response.text, url)
+        if not rows:
+            raise RuntimeError(f"No verified silver records parsed from {url}; no changes saved")
+        incoming.extend(rows)
+    archive = currency_archive(session)
     added, repaired = merge(data, incoming)
-    print(f"Verified records: {len(incoming)}; added: {added}; photos filled: {repaired}")
+    archive_added, archive_repaired = merge(data, archive, allow_historical=True)
+    added += archive_added
+    repaired += archive_repaired
+    print(f"Verified records: {len(incoming)} recent, {len(archive)} in currency archive; "
+          f"added: {added}; photos filled: {repaired}")
     if added or repaired:
         data["updatedAt"] = datetime.now(timezone.utc).isoformat()
         CATALOG.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

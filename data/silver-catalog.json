@@ -602,6 +602,21 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=4"
     },
     {
+      "name": "10 лет ЕАЭС",
+      "date": "2024-05-06",
+      "face": 1000,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/D2R1fcBLIGNt0bfjuXO5zGcfyFOXCBEarYyrbdZW.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/Wr3eQNpsLC2RJyLvncEZXxdY1fBnDT8o83HmYKuE.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=1"
+    },
+    {
       "name": "WORLD PAINTING",
       "date": "2024-03-29",
       "face": 2000,
@@ -750,6 +765,36 @@
         "https://nationalbank.kz/image/resize/250/250/coins/KDLqUDOD61WjUeQbSVOGR8nL76vyKRyFBgA35h0b.png"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=5"
+    },
+    {
+      "name": "30 ЛЕТ ТЕҢГЕ (1000)",
+      "date": "2023-11-06",
+      "face": 1000,
+      "weight": 84.32,
+      "diam": "50.00 мм",
+      "mintage": 300,
+      "metal": "Ag 925 31.66g / Ta 52.66g",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/AQpwAPgoW3HZxpyAzA02tReqm40vgflxoF4srUVg.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/LQVWkSL4It5PrvSd0U0CTAO7YZm3n2EJSReBON4F.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=1"
+    },
+    {
+      "name": "30 ЛЕТ ТЕҢГЕ (500)",
+      "date": "2023-11-06",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 2000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/oO3clL4NN9K8kSlK4GCJZHzWY7FqfFHOpZGY9LfW.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/YGQLh3gG9VCXp62oEvfv8KQ80f4cXoQAdsIQwyfq.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=1"
     },
     {
       "name": "ВЗГЛЯД ТЕНГРИ",
@@ -1352,6 +1397,21 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=8"
     },
     {
+      "name": "ЕВРАЗИЙСКИЙ ЭКОНОМИЧЕСКИЙ СОЮЗ. 5 ЛЕТ (серебро)",
+      "date": "2019-05-21",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 1500,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/4WPfqPBwKh3yeGlQ4IZdG0sAx5pjgSsbT9Cyya7s.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/qt6VO8OWKNLC80dUIRonKRpw6zBSF8S7Pa2BaZp2.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=1"
+    },
+    {
       "name": "РЫБЫ",
       "date": "2018-12-12",
       "face": 100,
@@ -1607,6 +1667,36 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
     },
     {
+      "name": "25 ЛЕТ ТЕНГЕ (5000)",
+      "date": "2018-11-05",
+      "face": 5000,
+      "weight": 1000.0,
+      "diam": "100.00 мм",
+      "mintage": 100,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/O42tG667jnygZi3CK53VAcIVFVKOIbIVdEWthkVA.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/WMyj1NdYTCogcRkjgf5w2A2R3feWTSWPzaZ9iD5p.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=1"
+    },
+    {
+      "name": "25 ЛЕТ ТЕНГЕ (500)",
+      "date": "2018-11-05",
+      "face": 500,
+      "weight": 62.2,
+      "diam": "50.00 мм",
+      "mintage": 1000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/XGVtsP3EVIS6SWPsY4oyCVC51rTRhldjMEDSkYV3.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/I2QHrtf5HFfxuscAjB6TVGQqz61X2GAIp2p40Xz4.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=1"
+    },
+    {
       "name": "СҮЙІНШІ",
       "date": "2018-09-12",
       "face": 500,
@@ -1620,6 +1710,36 @@
         "https://nationalbank.kz/image/resize/250/250/coins/dD68UOZh5GGrOZXky6goTNnvrBUSekBGymbBGq3P.jpg"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=9"
+    },
+    {
+      "name": "АСТАНА. 20 ЛЕТ (5 000)",
+      "date": "2018-06-20",
+      "face": 5000,
+      "weight": 1000.0,
+      "diam": "100.00 мм",
+      "mintage": 200,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/YPzxahwN6vDnXTTO6hiWDaGfdnexE0mXvsXtHA4S.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/fTVXUFUOqF6Q0Zxb8zK6HeURuAddS3m1Pc1B6WW4.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=2"
+    },
+    {
+      "name": "АСТАНА. 20 ЛЕТ (500)",
+      "date": "2018-06-20",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 500,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/PXdoJ1VJud3dHarhfcJex4Xcv0NPuwlPECnBRaQx.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/1bkmQMHnMY0HdB34j3p6uBHzvw3eN0GL0J5Lemun.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=2"
     },
     {
       "name": "ПОЧЕМУ У ЛАСТОЧКИ ХВОСТ РОЖКАМИ",
@@ -1845,6 +1965,36 @@
         "https://nationalbank.kz/image/resize/250/250/coins/Uh7BJkngKI0eUSuzNcycsXce7JmPShbLJSIanBPz.jpg"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=11"
+    },
+    {
+      "name": "НЕЗАВИСИМОСТИ КАЗАХСТАНА 25 ЛЕТ (5 000)",
+      "date": "2016-12-01",
+      "face": 5000,
+      "weight": 777.5,
+      "diam": "100.00 мм",
+      "mintage": 100,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/oqleiNYvj55vCPk8L0BTnkhwhdqSzXw2vaBScKm9.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/XjYnYZr0SgXh1HRnrNcoFkqU2WlMhsFqwWJ61uGD.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=2"
+    },
+    {
+      "name": "НЕЗАВИСИМОСТИ КАЗАХСТАНА 25 ЛЕТ (500)",
+      "date": "2016-12-01",
+      "face": 500,
+      "weight": 24.0,
+      "diam": "37.00 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/9DVGXBtRKGCjuaDBLlsWJW2zocEaN68izDxwNTtb.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/dh9uebdkHrE0XqIeVlpNEAT3CGRZy4UilHtjCdI0.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=2"
     },
     {
       "name": "ҚЫРҚЫНАН ШЫҒАРУ",
@@ -2100,6 +2250,21 @@
         "https://nationalbank.kz/image/resize/250/250/coins/TE6SZ9XjtaKzX0A93cr9ay6XncoMgK1kX5Hu3IXJ.jpg"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=12"
+    },
+    {
+      "name": "ЕВРАЗИЙСКИЙ ЭКОНОМИЧЕСКИЙ СОЮЗ",
+      "date": "2015-11-13",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/BR7FzHvq166ngjYYLDyTNvh9tVsovgIRo4Em5Ibb.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/2GBrHlK0i7EdNRksixw4wD3VBrzCW7hBk04Bm4Pq.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=2"
     },
     {
       "name": "РАЙСКАЯ МУХОЛОВКА",
@@ -2537,6 +2702,36 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=15"
     },
     {
+      "name": "20 ЛЕТ ТЕНГЕ (5 000)",
+      "date": "2013-08-22",
+      "face": 5000,
+      "weight": 1000.0,
+      "diam": "100.00 мм",
+      "mintage": 200,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/9eK9hrahhlS1iBvmVJ2AHHmeiLhLuD8sQPBzYljq.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/E5sXaUEPaHhJOR1zGgV08XcHZXWYI2YqTP7wfH1n.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=2"
+    },
+    {
+      "name": "20 ЛЕТ ТЕНГЕ (500)",
+      "date": "2013-08-22",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/PXMVbmrDVFxhwwYQN0rXCuBJolbiwms9ErSltlZ7.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/QUwJ1orYgV0SQTVJXXuRd9uRv974S6BXKjrYOXeu.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=2"
+    },
+    {
       "name": "10 ЛЕТ СЪЕЗДУ ЛИДЕРОВ МИРОВЫХ И ТРАДИЦИОННЫХ РЕЛИГИЙ",
       "date": "2013-07-03",
       "face": 500,
@@ -2865,6 +3060,36 @@
         "https://nationalbank.kz/image/resize/250/250/coins/Ox76LLdgvMM277RvJU2w6G9nmM86DZlpd3CGnU1v.jpg"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=16"
+    },
+    {
+      "name": "НЕЗАВИСИМОСТИ КАЗАХСТАНА 20 ЛЕТ (5 000)",
+      "date": "2011-11-01",
+      "face": 5000,
+      "weight": 1000.0,
+      "diam": "100.00 мм",
+      "mintage": 200,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/vdlPENqmS7wSgKs5BLgzP0apiZL6lVhkzIEmcyiO.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/g3toQuqPalnJF7MQXw9NjEMj3HbOehzdEa8SCYPh.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=2"
+    },
+    {
+      "name": "НЕЗАВИСИМОСТИ КАЗАХСТАНА 20 ЛЕТ (500)",
+      "date": "2011-11-01",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/R8j4MWXqkAdwW1JY10Mihz2mVtLoktOfKxbpXnYG.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/iLfei2Bm311KdXZr6MZyiqC48LazBG7MAYvAS17n.jpg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=3"
     },
     {
       "name": "ГОЛОВА ЛОСЯ",
@@ -3452,6 +3677,21 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=20"
     },
     {
+      "name": "15 ЛЕТ ТЕНГЕ (500)",
+      "date": "2008-11-01",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/0hObivQVbOPbCjF9pbVH7IcaGrTjUtoE6lT3Ih2q.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/w276maqr1PP0opdkYmKeHgs3nqPQgaPjFDClxs81.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=3"
+    },
+    {
       "name": "КОСМИЧЕСКИЙ КОРАБЛЬ «ВОСТОК»",
       "date": "2008-10-18",
       "face": 500,
@@ -3570,6 +3810,36 @@
         "https://nationalbank.kz/image/resize/250/250/coins/tjFRxyR6GHJ3eJUMx6OmyArpUi55TherkvKFl2W6.jpeg"
       ],
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=20"
+    },
+    {
+      "name": "СТОЛИЦЫ СТРАН ЕВРАЗЭС. АСТАНА",
+      "date": "2008-06-27",
+      "face": 500,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 5000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/l1rLtO6qgWa8KIdN9RgCCwrhaVL1KTylkIbQ7lFp.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/F1GYKsW8sbjylFWQM23ahqZcFPe0A9lHU5VBbu3A.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=3"
+    },
+    {
+      "name": "АСТАНА. 10 ЛЕТ (5000)",
+      "date": "2008-06-27",
+      "face": 5000,
+      "weight": 1000.0,
+      "diam": "100.00 мм",
+      "mintage": 500,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/k3M6YCNoKoCO2adwvtrnYunWVnycAf3QhYXXjYy8.jpeg",
+        "https://nationalbank.kz/image/resize/250/250/coins/M25SUrOLefOaBoT01zSpygbKcLdGnAcI5AkirrnZ.jpeg"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=3"
     },
     {
       "name": "ЧИНГИЗ-ХАН",
@@ -4202,6 +4472,36 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=24"
     },
     {
+      "name": "10 ЛЕТ ТЕНГЕ (ГОСУДАРСТВЕННЫЙ ФЛАГ)",
+      "date": "2003-10-01",
+      "face": 1000,
+      "weight": 67.25,
+      "diam": "50.00 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/0DYnDnwsLAC9169aWD6IaFdjXEMD4CZreQwlDwLN.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/55P8Kz5PM8loa6uu4PdpDKcWOytyK2LGeKVjY8Es.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=3"
+    },
+    {
+      "name": "10 ЛЕТ ТЕНГЕ (ГОСУДАРСТВЕННЫЙ ГЕРБ)",
+      "date": "2003-10-01",
+      "face": 1000,
+      "weight": 67.25,
+      "diam": "50.00 мм",
+      "mintage": 3000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/fBklGvNaxmpyHKSkSVOI79mycu1qYAhh5Ft4WqzP.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/rGjYCX29giBYzDmxCahxNT6pQ3wMxbnf1zNXkObA.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/60?page=3"
+    },
+    {
       "name": "ДРОФА",
       "date": "2003-07-23",
       "face": 500,
@@ -4744,5 +5044,5 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
     }
   ],
-  "updatedAt": "2026-12-10T05:21:02.245936+00:00"
+  "updatedAt": "2026-12-11T21:34:46.759991+00:00"
 }
