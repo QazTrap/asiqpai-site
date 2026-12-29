@@ -32,6 +32,51 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=26"
     },
     {
+      "name": "KAÝFMAN QYZǴALDAǴY (Тюльпан Кауфмана)",
+      "date": "2026-12-28",
+      "face": 1000,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/YzMwOOBEvxiDYWmeG7EecLpEXjYzN71laCzsz3JA.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/ic5em5vf4q8S8vMpT4BeuLYB30AFWLqxubRm8mIu.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=1"
+    },
+    {
+      "name": "REGEL QYZǴALDAǴY (Тюльпан Регеля)",
+      "date": "2026-12-28",
+      "face": 1000,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/vc4R6lggv3MYp1VneVPA8Lyhbkm6NY7zCNhjIhxL.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/yPSgEegdjfew1OKpwSvPcsI4lKQZovPuE4CBla6d.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=1"
+    },
+    {
+      "name": "SHRENK QYZǴALDAǴY (Тюльпан Шренка)",
+      "date": "2026-12-28",
+      "face": 1000,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/rSPvvevFP5YMKLspXjCNcnL2hYRVDtw5AfJNZFXt.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/FPEg9LFXDaXozyfpdj5HrlDOL9tTXi7Hg5AiFQCu.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=1"
+    },
+    {
       "name": "35 ЛЕТ НЕЗАВИСИМОСТИ РЕСПУБЛИКИ КАЗАХСТАН",
       "date": "2026-12-07",
       "face": 5000,
@@ -5074,5 +5119,5 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
     }
   ],
-  "updatedAt": "2026-12-29T08:28:45.519151+00:00"
+  "updatedAt": "2026-12-29T13:37:38.228942+00:00"
 }
