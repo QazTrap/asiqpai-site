@@ -2,6 +2,36 @@
   "source": "https://nationalbank.kz/ru/catalog/categories/detail/22",
   "coins": [
     {
+      "name": "GREIG QYZǴALDAǴY (Тюльпан Грейга)",
+      "date": "2026-12-28",
+      "face": 1000,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/1dOgmt00sWjrxPi5tVGQMCrY4WXBIB8iU8rzHpLn.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/LRhJ1Z6GYMj7HsU6uIqblhkILglLaAGg7nqBM4AL.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=26"
+    },
+    {
+      "name": "ALBERT QYZǴALDAǴY (Тюльпан Альберта)",
+      "date": "2026-12-28",
+      "face": 1000,
+      "weight": 31.1,
+      "diam": "38.61 мм",
+      "mintage": 1000,
+      "metal": "Ag 925",
+      "quality": "proof",
+      "photos": [
+        "https://nationalbank.kz/image/resize/250/250/coins/U8tWCvHPvX90yS9eDVRIQR2T8yRqjqumKGkrinRy.png",
+        "https://nationalbank.kz/image/resize/250/250/coins/ZwaiUey8xZ1v5XxNUb0P8UkcbnsX9ExlwXIH95jp.png"
+      ],
+      "source": "https://nationalbank.kz/ru/catalog/categories/detail/22?page=26"
+    },
+    {
       "name": "35 ЛЕТ НЕЗАВИСИМОСТИ РЕСПУБЛИКИ КАЗАХСТАН",
       "date": "2026-12-07",
       "face": 5000,
@@ -5044,5 +5074,5 @@
       "source": "https://nationalbank.kz/ru/catalog/categories/detail/8"
     }
   ],
-  "updatedAt": "2026-12-11T21:37:26.083848+00:00"
+  "updatedAt": "2026-12-29T08:28:45.519151+00:00"
 }
